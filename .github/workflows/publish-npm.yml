@@ -52,3 +52,18 @@ jobs:
               env:
                   NPM_CONFIG_PROVENANCE: true
               run: node .dovenv/scripts/publish-npm.mjs
+
+            - name: Publish remaining package with trusted publishing
+              if: failure()
+              env:
+                  NPM_CONFIG_PROVENANCE: true
+              run: |
+                  cd /tmp
+                  if npm view clippium-toolkit@1.1.0 version >/dev/null 2>&1; then
+                    echo "clippium-toolkit@1.1.0 already published"
+                    exit 0
+                  fi
+                  mkdir -p /tmp/tk-pack
+                  pnpm --dir /home/runner/work/clippium/clippium/packages/toolkit pack --pack-destination /tmp/tk-pack
+                  printf 'registry=https://registry.npmjs.org/\n' > /tmp/tk-npmrc
+                  NPM_CONFIG_USERCONFIG=/tmp/tk-npmrc npm publish /tmp/tk-pack/clippium-toolkit-1.1.0.tgz --access public --tag latest
