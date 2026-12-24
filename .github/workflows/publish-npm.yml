@@ -33,6 +33,17 @@ jobs:
             - name: Build packages
               run: pnpm build
 
+            - name: Check npm token permissions
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
+              run: |
+                  cd /tmp
+                  echo "npm user: $(npm whoami || true)"
+                  echo "npm packages:"
+                  npm access list packages --json || true
+                  echo "npm toolkit access:"
+                  npm access list packages clippium-toolkit --json || true
+
             - name: Publish unpublished versions
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
