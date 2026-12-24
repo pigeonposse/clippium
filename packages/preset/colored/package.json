@@ -51,7 +51,7 @@
 		"clippium": "workspace:*"
 	},
 	"peerDependencies": {
-		"clippium": "workspace:*"
+		"clippium": "workspace:^"
 	},
 	"publishConfig": {
 		"access": "public",
