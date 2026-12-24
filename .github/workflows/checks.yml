@@ -38,7 +38,7 @@ jobs:
             #########################################################################
 
             - name: ⬇️🛎 Checkout
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7.0.1
               with:
                   persist-credentials: false
             - name: ⬇️🏃‍♂️ Set up
@@ -61,7 +61,7 @@ jobs:
               run: pnpm test
 
             - name: 📊 Upload coverage report
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: coverage-report
                   path: coverage/
@@ -93,7 +93,7 @@ jobs:
 
             - name: 📣 Create Release Pull Request or Publish to npm
               id: changesets
-              uses: changesets/action@v1
+              uses: changesets/action@v2
               with:
                   title: 'chore(release): version packages 🦋'
                   version: pnpm - pkg version --silent
@@ -122,7 +122,7 @@ jobs:
 
             - name: Add core version TAG to Github
               if: steps.updated.outputs.core_version != ''
-              uses: richardsimko/update-tag@v1
+              uses: richardsimko/update-tag@v3
               with:
                   tag_name: ${{steps.updated.outputs.core_version}}
               env:
