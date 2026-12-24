@@ -25,7 +25,15 @@ jobs:
               with:
                   node-version: 24
                   cache: pnpm
-                  registry-url: https://registry.npmjs.org
+
+            - name: Configure npm auth
+              env:
+                  NPM_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
+              run: |
+                  npm_config_userconfig="${RUNNER_TEMP}/.npmrc"
+                  echo "registry=https://registry.npmjs.org/" > "$npm_config_userconfig"
+                  echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> "$npm_config_userconfig"
+                  echo "NPM_CONFIG_USERCONFIG=$npm_config_userconfig" >> "$GITHUB_ENV"
 
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
@@ -34,18 +42,13 @@ jobs:
               run: pnpm build
 
             - name: Check npm token permissions
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
               run: |
                   cd /tmp
                   echo "npm user: $(npm whoami || true)"
                   echo "npm packages:"
                   npm access list packages --json || true
-                  echo "npm toolkit access:"
-                  npm access list packages clippium-toolkit --json || true
 
             - name: Publish unpublished versions
               env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
                   NPM_CONFIG_PROVENANCE: true
               run: node .dovenv/scripts/publish-npm.mjs
