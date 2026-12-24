@@ -5,164 +5,161 @@
 name: ✅ Tests and check for updates
 
 on:
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
+    pull_request:
+        branches:
+            - main
+    workflow_dispatch:
 
-concurrency: 
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  NPM_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    NPM_TOKEN: ${{ secrets.NPM_CLIPPIUM_ACCESS_TOKEN }}
 
 permissions:
-  contents: write       # to create release (changesets/action)
-  pull-requests: write  # to create pull request (changesets/action)
-  issues: write         # to post issue comments (changesets/action
-  id-token: write       # to use OpenID Connect token for provenance (changesets/action)
-  actions: write        # to create workflow dispatches 
-  
+    contents: write # to create release (changesets/action)
+    pull-requests: write # to create pull request (changesets/action)
+    issues: write # to post issue comments (changesets/action
+    id-token: write # to use OpenID Connect token for provenance (changesets/action)
+    actions: write # to create workflow dispatches
+
 ###############################################################################
 # JOBS
 ###############################################################################
 
 jobs:
-  checks:
-    runs-on: ubuntu-latest
-    steps:
+    checks:
+        runs-on: ubuntu-latest
+        steps:
+            #########################################################################
+            # INIT
+            #########################################################################
 
-      #########################################################################
-      # INIT
-      #########################################################################
+            - name: ⬇️🛎 Checkout
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+            - name: ⬇️🏃‍♂️ Set up
+              uses: ./.github/actions/setup/
+              with:
+                  GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
 
-      - name: ⬇️🛎 Checkout
-        uses: actions/checkout@v6
-        with: 
-          persist-credentials: false
-      - name: ⬇️🏃‍♂️ Set up
-        uses: ./.github/actions/setup/
-        with: 
-          GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
+            #########################################################################
+            # BUILD
+            #########################################################################
 
+            - name: 🏗 Build packages
+              run: pnpm build
 
-      # Playwright binaries
-      - name: Get installed Playwright version
-        id: playwright_data
-        run: echo "version=$( node -e "console.log(require('./package.json').devDependencies['@playwright/test'])" )" >> $GITHUB_OUTPUT
-      - name: Cache playwright binaries
-        uses: actions/cache@v5
-        id: playwright_cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ steps.playwright_data.outputs.version }}
-      - name: ⬇️🌐 Install Playwright Browsers
-        run: pnpx playwright install chromium --with-deps
-        if: steps.playwright_cache.outputs.cache-hit != 'true'
+            #########################################################################
+            # TEST
+            #########################################################################
 
-      #########################################################################
-      # BUILD
-      #########################################################################
+            - name: ✅ Run [e2e & unit] tests
+              run: pnpm test
 
-      - name: 🏗 Build packages
-        run: pnpm build
+            - name: 📊 Upload coverage report
+              uses: actions/upload-artifact@v4
+              with:
+                  name: coverage-report
+                  path: coverage/
+                  if-no-files-found: error
 
-      #########################################################################
-      # TEST
-      #########################################################################
+            - name: 🧹 Lint and format check
+              run: |
+                  pnpm lint
+                  pnpm format:check
+                  pnpm typecheck
 
-      - name: ✅ Run [e2e & unit] tests
-        run: pnpm test
+            #########################################################################
+            # EXIT IF IS PULL REQUEST
+            #########################################################################
 
-      #########################################################################
-      # EXIT IF IS PULL REQUEST
-      #########################################################################
+            - name: 🚪 Exit here if is pull request
+              if: github.event_name == 'pull_request'
+              run: |
+                  echo "Pull request detected, exiting..."
+                  exit 0
+              env:
+                  GITHUB_TOKEN: ${{env.GITHUB_TOKEN }}
 
-      - name: 🚪 Exit here if is pull request
-        if: github.event_name == 'pull_request'
-        run: |
-          echo "Pull request detected, exiting..."
-          exit 0
-        env:
-          GITHUB_TOKEN: ${{env.GITHUB_TOKEN }}
+            #########################################################################
+            #########################################################################
+            # UPDATE VERSIONS
+            #########################################################################
+            #########################################################################
 
-      #########################################################################
-      #########################################################################
-      # UPDATE VERSIONS
-      #########################################################################
-      #########################################################################
+            - name: 📣 Create Release Pull Request or Publish to npm
+              id: changesets
+              uses: changesets/action@v1
+              with:
+                  title: 'chore(release): version packages 🦋'
+                  version: pnpm - pkg version --silent
+                  publish: pnpm - pkg publish --silent
+                  commit: 'chore(release): version packages 🦋 [skip ci]'
+                  createGithubReleases: false
+              env:
+                  GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
+                  NPM_TOKEN: ${{ env.NPM_TOKEN }}
+                  NPM_CONFIG_PROVENANCE: true
 
-      - name: 📣 Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@v1
-        with:
-          title: "chore(release): version packages 🦋"
-          version: pnpm - pkg version --silent
-          publish: pnpm - pkg publish --silent
-          commit: "chore(release): version packages 🦋 [skip ci]"
-          createGithubReleases: false
-        env:
-          GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ env.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+            - name: Get updated versions if exists
+              id: updated
+              run: |
+                  library_id=$(jq -r '.extra.libraryID' package.json)
+                  core_version=$(echo '${{ steps.changesets.outputs.publishedPackages }}' | jq -r --arg id "$library_id" '.[] | select(.name == $id) | .version')
+                  core_version_major=${core_version%%.*}
+                  echo Set changesets outputs
+                  echo '${{ toJSON(steps.changesets.outputs) }}'
+                  echo Set updated versions
+                  echo "library_id=$library_id" 
+                  echo "core_version=$core_version"
+                  echo "core_version_major=$core_version_major"
+                  echo "core_version=$core_version" >> $GITHUB_OUTPUT
+                  echo "core_version_major=$core_version_major" >> $GITHUB_OUTPUT
 
-      - name: Get updated versions if exists
-        id: updated
-        run: |
-          library_id=$(jq -r '.extra.libraryID' package.json)
-          core_version=$(echo '${{ steps.changesets.outputs.publishedPackages }}' | jq -r --arg id "$library_id" '.[] | select(.name == $id) | .version')
-          core_version_major=${core_version%%.*}
-          echo Set changesets outputs
-          echo '${{ toJSON(steps.changesets.outputs) }}'
-          echo Set updated versions
-          echo "library_id=$library_id" 
-          echo "core_version=$core_version"
-          echo "core_version_major=$core_version_major"
-          echo "core_version=$core_version" >> $GITHUB_OUTPUT
-          echo "core_version_major=$core_version_major" >> $GITHUB_OUTPUT
+            - name: Add core version TAG to Github
+              if: steps.updated.outputs.core_version != ''
+              uses: richardsimko/update-tag@v1
+              with:
+                  tag_name: ${{steps.updated.outputs.core_version}}
+              env:
+                  GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
 
-      - name: Add core version TAG to Github
-        if: steps.updated.outputs.core_version != ''
-        uses: richardsimko/update-tag@v1
-        with:
-          tag_name: ${{steps.updated.outputs.core_version}}
-        env:
-          GITHUB_TOKEN: ${{ env.GITHUB_TOKEN }}
+            - name: ℹ️➡️ Check for changes in package.json
+              run: |
+                  git fetch origin main
+                  git diff --name-only HEAD origin/main | grep 'package.json' || echo "No changes in package.json"
+              continue-on-error: true
+              id: check_package_json
 
-      - name: ℹ️➡️ Check for changes in package.json
-        run: |
-          git fetch origin main
-          git diff --name-only HEAD origin/main | grep 'package.json' || echo "No changes in package.json"
-        continue-on-error: true
-        id: check_package_json
+            #########################################################################
+            # CALL TO WORKFLOWS
+            #########################################################################
 
-      #########################################################################
-      # CALL TO WORKFLOWS
-      #########################################################################
+            - name: ℹ️🐙😺➡️ Update repo info
+              if: steps.check_package_json.outputs.stdout != 'No changes in package.json'
+              run: pnpm - gh info update
+              continue-on-error: true
 
-      - name: ℹ️🐙😺➡️ Update repo info
-        if: steps.check_package_json.outputs.stdout != 'No changes in package.json'
-        run: pnpm - gh info update
-        continue-on-error: true
+            - name: 📚🐙😺➡️ Call to workflow for deploy Documentation
+              if: steps.updated.outputs.core_version != ''
+              uses: benc-uk/workflow-dispatch@v1
+              with:
+                  workflow: release-docs.yml
+                  token: '${{ secrets.GH_API_TOKEN }}'
+              continue-on-error: true
 
-      - name: 📚🐙😺➡️ Call to workflow for deploy Documentation
-        if: steps.updated.outputs.core_version != ''
-        uses: benc-uk/workflow-dispatch@v1
-        with:
-          workflow: release-docs.yml
-          token: "${{ secrets.GH_API_TOKEN }}"
-        continue-on-error: true
-
-      - name: 📚🐙😺➡️ Call to workflow for update API docs
-        if: steps.updated.outputs.core_version != ''
-        uses: benc-uk/workflow-dispatch@v1
-        with:
-          workflow: 2025-api.yml
-          repo: pigeonposse/pigeon-web
-          ref: main
-          # Required when using the `repo` option. Either a PAT or a token generated from the GitHub app or CLI
-          token: "${{ secrets.GH_API_TOKEN }}"
-        continue-on-error: true
+            - name: 📚🐙😺➡️ Call to workflow for update API docs
+              if: steps.updated.outputs.core_version != ''
+              uses: benc-uk/workflow-dispatch@v1
+              with:
+                  workflow: 2025-api.yml
+                  repo: pigeonposse/pigeon-web
+                  ref: main
+                  # Required when using the `repo` option. Either a PAT or a token generated from the GitHub app or CLI
+                  token: '${{ secrets.GH_API_TOKEN }}'
+              continue-on-error: true
 ###############################################################################

@@ -1,7 +1,6 @@
 {
 	"extends": "./node_modules/@clippium/_config/tsconfig.json",
-	"include": [
-		"src/**/*",
-		"../preset/config/src/**/*"
-	]
+	"compilerOptions": { "types": ["node"] },
+	"include": ["src/**/*"],
+	"exclude": ["**/*.example.*", "**/*.test.ts", "**/*.test-d.ts", "**/dist/**", "**/node_modules/**"]
 }

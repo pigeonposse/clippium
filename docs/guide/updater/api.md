@@ -1,49 +1,205 @@
 # `@clippium/updater` - API documentation
 
-## Functions
+## Classes
 
-### updater()
+### Updater
+
+#### Constructors
+
+##### Constructor
 
 ```ts
-function updater(opts: UpdaterOptions): {
-  notify: () => Promise<boolean>;
-}
+new Updater(userOpts: Options): Updater;
 ```
 
-#### Parameters
+###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `opts` | [`UpdaterOptions`](#updateroptions) |
+| `userOpts` | [`Options`](#options) |
 
-#### Returns
+###### Returns
+
+[`Updater`](#updater)
+
+#### Methods
+
+##### get()
 
 ```ts
-{
-  notify: () => Promise<boolean>;
-}
+get(): Promise<UpdateData | undefined>;
 ```
 
-| Name | Type |
-| ------ | ------ |
-| `notify` | () => `Promise`\<`boolean`\> |
+Get updater data if a new version is available
+
+###### Returns
+
+`Promise`\<[`UpdateData`](#updatedata) \| `undefined`\>
+
+- Updater data
+
+##### notify()
+
+```ts
+notify(cb?: (data: UpdateData) => void | Promise<void>): Promise<void>;
+```
+
+Notify if a new version is available
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `cb?` | (`data`: [`UpdateData`](#updatedata)) => `void` \| `Promise`\<`void`\> | Callback |
+
+###### Returns
+
+`Promise`\<`void`\>
+
+##### run()
+
+```ts
+run(): Promise<void>;
+```
+
+Run updater on exit
+
+###### Returns
+
+`Promise`\<`void`\>
 
 ## Type Aliases
 
-### UpdaterOptions
+### Options
 
 ```ts
-type UpdaterOptions: {
+type Options = {
+  latestVersion?: string;
   name: string;
-  ttl: number;
+  prefix?: string;
+  quiet?: boolean;
+  ttl?: number;
   version: string;
 };
 ```
 
-#### Type declaration
+#### Properties
 
-| Name | Type |
-| ------ | ------ |
-| `name` | `string` |
-| `ttl`? | `number` |
-| `version` | `string` |
+##### latestVersion?
+
+```ts
+latestVersion?: string;
+```
+
+latest version to check
+
+###### Default
+
+```ts
+'latest'
+```
+
+##### name
+
+```ts
+name: string;
+```
+
+Package name
+
+##### prefix?
+
+```ts
+prefix?: string;
+```
+
+Cache prefix
+
+###### Default
+
+```ts
+'clippium-updater'
+```
+
+##### quiet?
+
+```ts
+quiet?: boolean;
+```
+
+Do not print the update message
+
+###### Default
+
+```ts
+false
+```
+
+##### ttl?
+
+```ts
+ttl?: number;
+```
+
+Time to live in milliseconds.
+Determines how long a cached entry is valid.
+
+###### Default
+
+```ts
+1000 * 60 * 60 * 24 // (1 day)
+```
+
+##### version
+
+```ts
+version: string;
+```
+
+Package version
+
+***
+
+### UpdateData
+
+```ts
+type UpdateData = {
+  currentVersion: string;
+  latestVersion: string;
+  packageManager: string;
+  packageName: string;
+  type: "latest" | "major" | "minor" | "patch" | "prerelease" | "build";
+};
+```
+
+#### Properties
+
+##### currentVersion
+
+```ts
+currentVersion: string;
+```
+
+##### latestVersion
+
+```ts
+latestVersion: string;
+```
+
+##### packageManager
+
+```ts
+packageManager: string;
+```
+
+##### packageName
+
+```ts
+packageName: string;
+```
+
+##### type
+
+```ts
+type: "latest" | "major" | "minor" | "patch" | "prerelease" | "build";
+```

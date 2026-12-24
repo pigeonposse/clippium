@@ -1,24 +1,12 @@
+import { Finder } from './_shared/finder'
+import { Help } from './help'
+import { Parser } from './parser'
+import { Validate, withValidation } from './validate'
 
-import { Finder }  from './_shared/finder'
-import { Help }    from './help'
-import { Parser }  from './parser'
-import {
-	Validate,
-	withValidation,
-} from './validate'
-
-import type {
-	ClippiumData,
-	InferFlag,
-	InferPositionals,
-	InferPositional,
-} from './_shared/data'
-import type {
-	Argv,
-	PartialDeep,
-} from './_shared/types'
+import type { ClippiumData, InferFlag, InferPositionals, InferPositional } from './_shared/data'
+import type { Argv, PartialDeep } from './_shared/types'
 import type { HelpConfig } from './help'
-import type { Parsed }     from './parser'
+import type { Parsed } from './parser'
 import type {
 	ValidateOptions as ValidateClassOptions,
 	ParsedStrict,
@@ -30,35 +18,29 @@ type ClippiumConfig = {
 	/**
 	 * Configuration for the help output
 	 */
-	help?     : PartialDeep<HelpConfig>
+	help?: PartialDeep<HelpConfig>
 	/**
 	 * Configuration for the validation process
 	 */
-	validate? : ValidateSettings
+	validate?: ValidateSettings
 	/**
 	 * Configuration for the error output
 	 */
-	error?    : { on?: ( data: { error: Error } ) => void }
+	error?: { on?: (data: { error: Error }) => void }
 }
 
-type FnData<C extends ClippiumData> = Omit<Parsed<C>, 'raw'> & { utils : {
-	data       : C
-	config     : ClippiumConfig
-	getHelp    : () => string
-	getVersion : () => string | undefined
-	argv       : Argv
-	parsedArgv : Parsed<C>['raw']
-} }
-
-export type {
-	ClippiumData,
-	ClippiumConfig,
-	InferFlag,
-	InferPositionals,
-	InferPositional,
-	Parsed,
-	ParsedStrict,
+type FnData<C extends ClippiumData> = Omit<Parsed<C>, 'raw'> & {
+	utils: {
+		data: C
+		config: ClippiumConfig
+		getHelp: () => string
+		getVersion: () => string | undefined
+		argv: Argv
+		parsedArgv: Parsed<C>['raw']
+	}
 }
+
+export type { ClippiumData, ClippiumConfig, InferFlag, InferPositionals, InferPositional, Parsed, ParsedStrict }
 
 /**
  * A type assertion function that allows you to define a ClippiumData object
@@ -82,8 +64,7 @@ export type {
  *   },
  * })
  */
-export const defineData = <C extends ClippiumData>( data: C ) =>
-	data
+export const defineData = <C extends ClippiumData>(data: C) => data
 
 /**
  * Return the given Argv array, but without the first two elements which are generally
@@ -95,22 +76,21 @@ export const defineData = <C extends ClippiumData>( data: C ) =>
  * import process from 'node:process'
  * const args = hideBin( process.argv )
  */
-export const hideBin = ( args: Argv ) =>
-	args.slice( 2 )
+export const hideBin = (args: Argv) => args.slice(2)
 
 type HelpOptions<D extends ClippiumData> = {
 	/**
 	 * ClippiumData containing information about the commands and flags
 	 */
-	data    : D
+	data: D
 	/**
 	 * Argv array
 	 */
-	argv    : Argv
+	argv: Argv
 	/**
 	 * Options for the help formatter
 	 */
-	config? : ClippiumConfig['help']
+	config?: ClippiumConfig['help']
 }
 
 /**
@@ -119,27 +99,19 @@ type HelpOptions<D extends ClippiumData> = {
  * @param   {object} opts - Options
  * @returns {string}      - Help string
  */
-export const getHelp = <D extends ClippiumData>( opts:HelpOptions<D> ) => {
-
-	const {
-		data, argv, config,
-	} = opts
-	return new Help(
-		data,
-		{ Finder },
-		config,
-	).run( argv )
-
+export const getHelp = <D extends ClippiumData>(opts: HelpOptions<D>) => {
+	const { data, argv, config } = opts
+	return new Help(data, { Finder }, config).run(argv)
 }
 type ParseOptions<D extends ClippiumData> = {
 	/**
 	 * ClippiumData containing information about the commands and flags
 	 */
-	data : D
+	data: D
 	/**
 	 * Argv array
 	 */
-	argv : Argv
+	argv: Argv
 }
 
 /**
@@ -149,24 +121,22 @@ type ParseOptions<D extends ClippiumData> = {
  * @param   {object}    opts - Options
  * @returns {Parsed<D>}      - Parsed data
  */
-export const parse = <D extends ClippiumData>( opts: ParseOptions<D> ) => {
-
-	const {
-		data, argv,
-	} = opts
-	return new Parser( {
+export const parse = <D extends ClippiumData>(opts: ParseOptions<D>) => {
+	const { data, argv } = opts
+	return new Parser({
 		data,
 		Finder,
-	} ).run( argv )
-
+	}).run(argv)
 }
 
 export { withValidation }
+export { HelpFormatter } from './help/formatter'
+export type { HelpFormatterConfig, HelpFormatterTheme } from './help/formatter'
 
 type ValidateOptions<D extends ClippiumData> = {
-	data    : ValidateClassOptions<D>['data']
-	parsed  : ValidateClassOptions<D>['parsedData']
-	config? : ValidateSettings
+	data: ValidateClassOptions<D>['data']
+	parsed: ValidateClassOptions<D>['parsedData']
+	config?: ValidateSettings
 }
 
 /**
@@ -184,24 +154,23 @@ type ValidateOptions<D extends ClippiumData> = {
  * const parsed = parse( { data, argv } )
  * const validated = validate( { data, parsed } )
  */
-export const validate =  <D extends ClippiumData>( opts: ValidateOptions<D> ): ParsedWithValidation<D> => {
+export const validate = <D extends ClippiumData>(opts: ValidateOptions<D>): ParsedWithValidation<D> => {
+	const { data, parsed } = opts
 
-	const {
-		data, parsed,
-	} = opts
-
-	return new Validate<D>( {
-		data,
-		parsedData : parsed,
-		Finder,
-	}, opts.config ).run( )
-
+	return new Validate<D>(
+		{
+			data,
+			parsedData: parsed,
+			Finder,
+		},
+		opts.config,
+	).run()
 }
 
 type ParseAndValidate<D extends ClippiumData> = {
-	data    : ValidateClassOptions<D>['data']
-	argv    : Argv
-	config? : ValidateSettings
+	data: ValidateClassOptions<D>['data']
+	argv: Argv
+	config?: ValidateSettings
 }
 
 /**
@@ -219,23 +188,19 @@ type ParseAndValidate<D extends ClippiumData> = {
  *
  * const validated = parseAndValidate( { data, argv } )
  */
-export const parseAndValidate = <D extends ClippiumData>( opts: ParseAndValidate<D> ): ParsedWithValidation<D> => {
+export const parseAndValidate = <D extends ClippiumData>(opts: ParseAndValidate<D>): ParsedWithValidation<D> => {
+	const { data, argv, config } = opts
 
-	const {
-		data, argv, config,
-	} = opts
-
-	const parsed = parse<D>( {
-		data : data as D,
+	const parsed = parse<D>({
+		data: data as D,
 		argv,
-	} )
+	})
 
-	return validate<D>( {
+	return validate<D>({
 		data,
 		config,
 		parsed,
-	} )
-
+	})
 }
 
 /**
@@ -251,16 +216,15 @@ export const parseAndValidate = <D extends ClippiumData>( opts: ParseAndValidate
  * await cli.run( process.argv.slice( 2 ) )
  */
 export class Clippium<C extends ClippiumData> {
-
 	/**
 	 * ClippiumData containing information about the commands and flags
 	 */
-	data : C
+	data: C
 
 	/**
 	 * Clippium configuration options
 	 */
-	config : ClippiumConfig
+	config: ClippiumConfig
 
 	/**
 	 * Construct a new Clippium instance.
@@ -268,17 +232,13 @@ export class Clippium<C extends ClippiumData> {
 	 * @param {C}              data     - ClippiumData containing information about the commands and flags
 	 * @param {ClippiumConfig} [config] - Clippium configuration options
 	 */
-	constructor( data: C, config: ClippiumConfig = {} ) {
-
-		this.data   = data
+	constructor(data: C, config: ClippiumConfig = {}) {
+		this.data = data
 		this.config = config
-
 	}
 
-	fn: ( data: FnData<C> ) => Promise<void> | void = _args => {
-
+	fn: (data: FnData<C>) => Promise<void> | void = _args => {
 		// nothing by default
-
 	}
 
 	/**
@@ -286,10 +246,8 @@ export class Clippium<C extends ClippiumData> {
 	 *
 	 * @returns {string | undefined} - The version string, or undefined if not set.
 	 */
-	getVersion( ) {
-
+	getVersion() {
 		return this.data.version
-
 	}
 
 	/**
@@ -298,14 +256,12 @@ export class Clippium<C extends ClippiumData> {
 	 * @param   {Argv}   argv - The argument vector array.
 	 * @returns {string}      - The formatted help string.
 	 */
-	getHelp( argv: Argv ) {
-
-		return getHelp( {
-			data   : this.data,
+	getHelp(argv: Argv) {
+		return getHelp({
+			data: this.data,
 			argv,
-			config : this.config.help,
-		} )
-
+			config: this.config.help,
+		})
 	}
 
 	/**
@@ -314,29 +270,23 @@ export class Clippium<C extends ClippiumData> {
 	 * @param   {string[]}  argv - Argv array
 	 * @returns {Parsed<C>}      - Parsed data
 	 */
-	parse( argv: Argv ) {
-
-		return parse( {
-			data : this.data,
+	parse(argv: Argv) {
+		return parse({
+			data: this.data,
 			argv,
-		} )
-
+		})
 	}
 
-	validate( data: FnData<C> ) {
-
-		const {
-			utils, ...options
-		} = data
-		return validate<C>( {
-			data   : this.data,
-			parsed : {
+	validate(data: FnData<C>) {
+		const { utils, ...options } = data
+		return validate<C>({
+			data: this.data,
+			parsed: {
 				...options,
-				raw : utils.parsedArgv,
+				raw: utils.parsedArgv,
 			},
-			config : this.config.validate,
-		} )
-
+			config: this.config.validate,
+		})
 	}
 
 	/**
@@ -345,39 +295,29 @@ export class Clippium<C extends ClippiumData> {
 	 * @param   {string[]}      argv - Argv array
 	 * @returns {Promise<void>}      - Resolves when the function has finished
 	 */
-	async run( argv: Argv ) {
-
+	async run(argv: Argv) {
 		// Must be instanced here to add custom data
-		const parsed = this.parse( argv )
+		const parsed = this.parse(argv)
 
-		const getHelp    = () => this.getHelp( parsed.raw._ )
+		const getHelp = () => this.getHelp(parsed.raw._)
 		const getVersion = () => this.getVersion()
-		const {
-			raw, ...rest
-		} = parsed
+		const { raw, ...rest } = parsed
 		try {
-
-			return await this.fn( {
+			return await this.fn({
 				...rest,
-				utils : {
-					data       : this.data,
-					config     : this.config,
+				utils: {
+					data: this.data,
+					config: this.config,
 					getHelp,
 					getVersion,
 					argv,
-					parsedArgv : raw,
+					parsedArgv: raw,
 				},
-			} )
-
-		}
-		catch ( error ) {
-
+			})
+		} catch (error) {
 			const fn = this.config.error?.on
-			if ( typeof fn === 'function' ) fn( { error: error instanceof Error ? error : new Error( 'Unknown error' ) } )
+			if (typeof fn === 'function') fn({ error: error instanceof Error ? error : new Error('Unknown error') })
 			else throw error
-
 		}
-
 	}
-
 }

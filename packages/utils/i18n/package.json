@@ -1,7 +1,7 @@
 {
 	"name": "@clippium/i18n",
 	"version": "1.0.5",
-	"description": "Internalization with zero configuration. Created for clippium and designed for CLI and backend tools",
+	"description": "Internationalization with zero configuration. Created for clippium and designed for CLI and backend tools",
 	"keywords": [
 		"cli",
 		"clippium",
@@ -30,6 +30,7 @@
 		"url": "https://github.com/angelespejo"
 	},
 	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -43,19 +44,22 @@
 	],
 	"scripts": {
 		"build": "unbuild",
-		"dev": "pnpm build && pnpm preview",
-		"example": "node examples/main.js $@",
-		"preview": "node dist/main.js $@",
+		"dev": "tsx examples/ts/main.ts",
+		"example": "tsx examples/ts/main.ts",
 		"test": "vitest run src --passWithNoTests"
 	},
 	"dependencies": {
-		"i18next": "26.3.6"
+		"i18next": "~27.2.16"
 	},
 	"devDependencies": {
-		"@clippium/_config": "workspace:*"
+		"@clippium/_config": "workspace:*",
+		"tsx": "~4.23.16"
 	},
 	"publishConfig": {
 		"access": "public",
 		"registry": "https://registry.npmjs.org/"
+	},
+	"engines": {
+		"node": ">=22.13.0"
 	}
 }

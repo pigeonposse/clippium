@@ -30,6 +30,7 @@
 		"url": "https://github.com/angelespejo"
 	},
 	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -42,10 +43,11 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "unbuild"
+		"build": "unbuild",
+		"test": "vitest run src --passWithNoTests"
 	},
 	"dependencies": {
-		"chalk": "5.4.1"
+		"chalk": "~6.0.1"
 	},
 	"devDependencies": {
 		"@clippium/_config": "workspace:*"
@@ -53,5 +55,8 @@
 	"publishConfig": {
 		"access": "public",
 		"registry": "https://registry.npmjs.org/"
+	},
+	"engines": {
+		"node": ">=22.13.0"
 	}
 }

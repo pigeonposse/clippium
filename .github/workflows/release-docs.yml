@@ -5,7 +5,7 @@
 name: 🚀📚 Release Documentation
 
 on:
-  workflow_dispatch:
+    workflow_dispatch:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 env:
@@ -18,46 +18,45 @@ env:
 ###############################################################################
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
+    deploy:
+        runs-on: ubuntu-latest
 
-    steps:
+        steps:
+            #########################################################################
+            # INIT
+            #########################################################################
 
-      #########################################################################
-      # INIT
-      #########################################################################
+            - name: ⬇️🛎 Checkout
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+            - name: ⬇️🏃‍♂️ Set up
+              uses: ./.github/actions/setup/
+              with:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: ⬇️🛎 Checkout
-        uses: actions/checkout@v6
-        with: 
-          persist-credentials: false
-      - name: ⬇️🏃‍♂️ Set up
-        uses: ./.github/actions/setup/
-        with: 
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - name: Install extra dependencies
+              run: pnpm i -g wrangler
 
-      - name: Install extra dependencies
-        run: pnpm i -g wrangler
+            #########################################################################
+            # BUILD
+            #########################################################################
 
-      #########################################################################
-      # BUILD
-      #########################################################################
+            - name: 🏗 Build packages
+              run: ${{env.BUILD_CMD}}
 
-      - name: 🏗 Build packages
-        run: ${{env.BUILD_CMD}}
+            ###################################################################
+            # BUILD AND DEPLOY
+            ###################################################################
 
-      ###################################################################
-      # BUILD AND DEPLOY
-      ###################################################################
-
-      - name: 🌥 Deploy in cloudflare pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy ${{env.DOCS_DIR}} --project-name=${{env.DOCS_ID}}
-          # Optional: Enable this if you want to have GitHub Deployments triggered
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          packageManager: pnpm
+            - name: 🌥 Deploy in cloudflare pages
+              uses: cloudflare/wrangler-action@v4
+              with:
+                  apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+                  command: pages deploy ${{env.DOCS_DIR}} --project-name=${{env.DOCS_ID}}
+                  # Optional: Enable this if you want to have GitHub Deployments triggered
+                  gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+                  packageManager: pnpm
 
 ###############################################################################

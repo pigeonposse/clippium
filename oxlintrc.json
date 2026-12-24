@@ -1,0 +1,21 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"extends": ["recommended"],
+	"rules": {
+		"no-console": "off",
+		"no-unused-vars": "warn"
+	},
+	"ignorePatterns": [
+		"node_modules",
+		"dist",
+		"build",
+		"**/dist/**",
+		"**/build/**",
+		".dovenv/husky",
+		"docs/.vitepress",
+		"docs/public",
+		"docs/dev-dist",
+		"coverage",
+		"pnpm-lock.yaml"
+	]
+}

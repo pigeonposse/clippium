@@ -1,15 +1,14 @@
-
 /** @type {import('unbuild').BuildConfig} */
 export const config = {
-	sourcemap   : false,
-	declaration : true,
-	rollup      : {
-		inlineDependencies : true,
-		emitCJS            : false,
-		esbuild            : {
-			minify : true,
-			target : 'node20',
+	sourcemap: false,
+	declaration: true,
+	rollup: {
+		inlineDependencies: true,
+		emitCJS: false,
+		esbuild: {
+			minify: true,
+			target: 'node20',
 		},
 	},
-	failOnWarn : true,
+	failOnWarn: true,
 }

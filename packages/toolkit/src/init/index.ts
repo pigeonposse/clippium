@@ -1,62 +1,81 @@
-import color     from '@clippium/color'
-import {
-	Clippium,
-	ClippiumData,
-} from 'clippium'
-import {
-	CreatiumCore,
-	INSTALLER,
-	TEXT_EDITOR,
-} from 'creatium'
+import color from '@clippium/color'
+import { CreatiumCore, INSTALLER, TEXT_EDITOR } from 'creatium'
 import { prompt } from 'creatium/utils'
 
-import {
-	name,
-	version,
-	coreName,
-} from '../_shared/const'
-import { getProcess } from '../_shared/file'
+import { getInitFiles, TEMPLATES } from './template'
+import { name, version, coreName } from '../_shared/const'
+import { askConversion } from '../_shared/convert-prompt'
+
+import type { Plugins } from '../plugin'
+import type { Template } from './template'
+import type { Clippium, ClippiumData } from 'clippium'
 
 type Commands = NonNullable<ClippiumData['commands']>
 
-const TEMP = {
-	js : 'js',
-	ts : 'ts',
-} as const
+const TEMP = TEMPLATES
 
 export const initCommandOptions = {
-	desc  : `Create a new ${coreName} project`,
-	flags : {
-		name : {
-			type  : 'string',
-			desc  : 'Project name',
-			alias : [ 'n' ],
+	desc: `Create a new ${coreName} project`,
+	flags: {
+		name: {
+			type: 'string',
+			desc: 'Project name',
+			alias: ['n'],
 		},
-		template : {
-			type    : 'choices',
-			desc    : 'Input directory',
-			choices : Object.values( TEMP ),
+		template: {
+			type: 'choices',
+			desc: 'Input directory',
+			choices: Object.values(TEMP),
 		},
-		output : {
-			type  : 'string',
-			desc  : 'Output directory',
-			alias : [ 'o' ],
+		output: {
+			type: 'string',
+			desc: 'Output directory',
+			alias: ['o'],
 		},
-		installer : {
-			type    : 'choices',
-			desc    : 'Manager for installing dependencies',
-			choices : Object.values( INSTALLER ),
+		installer: {
+			type: 'choices',
+			desc: 'Manager for installing dependencies',
+			choices: Object.values(INSTALLER),
 		},
-		openEditor : {
-			type    : 'choices',
-			desc    : 'Open editor',
-			choices : Object.values( TEXT_EDITOR ),
+		openEditor: {
+			type: 'choices',
+			desc: 'Open editor',
+			choices: Object.values(TEXT_EDITOR),
+		},
+		from: {
+			type: 'string',
+			desc: 'Generate the CLI data with a converter (schema, openapi, type, esm, ...)',
+		},
+		input: {
+			type: 'string',
+			desc: 'Input file, URL or content used by the converter',
+			alias: ['i'],
+		},
+		type: {
+			type: 'string',
+			desc: 'TypeScript type name (for the type converter)',
+		},
+		tsconfig: {
+			type: 'string',
+			desc: 'TypeScript config file (for the type converter)',
+		},
+		export: {
+			type: 'string',
+			desc: 'Exported function name (for the esm converter)',
+		},
+		desc: {
+			type: 'string',
+			desc: 'Project description',
+		},
+		'non-interactive': {
+			type: 'boolean',
+			desc: 'Do not prompt; use flags, detected data and defaults',
 		},
 	},
-	examples : [
+	examples: [
 		{
-			value : '$0 --name my-cli',
-			desc  : 'Prompt to create a new clippium CLI project named "my-cli"',
+			value: '$0 --name my-cli',
+			desc: 'Prompt to create a new clippium CLI project named "my-cli"',
 		},
 	],
 } satisfies Commands[number]
@@ -64,146 +83,128 @@ export const initCommandOptions = {
 type FnData<T extends ClippiumData> = Parameters<Clippium<T>['fn']>[0]
 
 export class Init {
-
 	#fnData
+	#plugins
 
-	constructor( data: FnData<ClippiumData> ) {
-
+	constructor(data: FnData<ClippiumData>, plugins: Plugins = {}) {
 		this.#fnData = data as FnData<ClippiumData & typeof initCommandOptions>
-
+		this.#plugins = plugins
 	}
 
 	async generate() {
-
 		const { flags } = this.#fnData
 
-		const creatium = new CreatiumCore( {
-			name    : name + '-init',
+		const data = await askConversion({
+			plugins: this.#plugins,
+			answers: {
+				from: flags.from,
+				input: flags.input,
+				type: flags.type,
+				tsconfig: flags.tsconfig,
+				export: flags.export,
+				nonInteractive: flags['non-interactive'],
+			},
+		})
+		const nonInteractive = !!flags['non-interactive']
+		const dataName = flags.name || data?.name
+		const dataDesc = flags.desc || data?.desc
+
+		if (nonInteractive && !dataName) throw new Error('Name is required. Use the --name flag')
+
+		const creatium = new CreatiumCore({
+			name: name + '-init',
 			version,
-			updater : false,
-			cache   : true,
-			prompt  : {
-				welcome : {
-					type : 'void',
-					desc : 'Welcome message',
-					fn   : () => prompt.box( {
-						value : `${initCommandOptions.desc} ✨\n`,
-						opts  : {
-							borderStyle : 'none',
-							textColor   : v => color.dim( v ),
-						},
-					} ),
+			updater: false,
+			cache: true,
+			prompt: {
+				welcome: {
+					type: 'void',
+					desc: 'Welcome message',
+					fn: () =>
+						prompt.box({
+							value: `${initCommandOptions.desc} ✨\n`,
+							opts: {
+								borderStyle: 'none',
+								textColor: v => color.dim(v),
+							},
+						}),
 				},
-				name     : { type: 'name' },
-				template : {
-					type    : 'template',
-					desc    : 'Which language do you want to use?',
-					options : {
-						[TEMP.js] : {
-							input : '',
-							name  : 'JavaScript',
+				name: {
+					type: 'name',
+					placeholderValue: dataName || 'my-cli',
+				},
+				template: {
+					type: 'template',
+					desc: 'Which language do you want to use?',
+					options: {
+						[TEMP.js]: {
+							input: '',
+							name: 'JavaScript',
 						},
-						[TEMP.ts] : {
-							input : '',
-							name  : 'TypeScript',
+						[TEMP.ts]: {
+							input: '',
+							name: 'TypeScript',
 						},
 					},
 				},
-				output     : { type: 'output' },
-				install    : { type: 'install' },
-				openEditor : { type: 'openEditor' },
+				output: { type: 'output' },
+				...(nonInteractive
+					? {}
+					: {
+							install: { type: 'install' },
+							openEditor: { type: 'openEditor' },
+						}),
 			},
-		} )
+		})
 
-		const process = await getProcess( )
-
-		creatium.cancel = async ( ) => {
-
-			prompt.cancel( color.red( 'Creation canceled 💔' ) )
-			process.exit( 0 )
-
+		creatium.cancel = async () => {
+			prompt.cancel(color.red('Creation canceled 💔'))
+			throw new Error('Canceled')
 		}
 
-		const res        = await creatium.build( {
-			output     : flags.output,
-			name       : flags.name,
-			install    : flags.installer,
-			openEditor : flags.openEditor,
-			template   : flags.template,
+		const res = await creatium.build(
+			(nonInteractive
+				? {
+						name: dataName!,
+						template: flags.template || TEMP.ts,
+						output: flags.output || `./${dataName}`,
+					}
+				: {
+						...(flags.name ? { name: flags.name } : {}),
+						...(flags.template ? { template: flags.template } : {}),
+						...(flags.output ? { output: flags.output } : {}),
+						...(flags.installer ? { install: flags.installer } : {}),
+						...(flags.openEditor ? { openEditor: flags.openEditor } : {}),
+					}) as never,
+		)
 
-		} )
-		const pkgContent = {
-			name         : res.name,
-			description  : 'A CLI application built with Clippium',
-			version      : '0.0.1',
-			dependencies : { [coreName]: 'latest' },
-			scripts      : {
-				dev   : 'vite',
-				build : 'vite build',
-			},
-			devDependencies : { vite: 'latest' },
-			type            : 'module',
-		}
-		const sourceBin  = `#!/usr/bin/env node
+		if (!res.output) throw new Error('Output directory not found')
 
-import { hideBin } from '${coreName}'
-import cli from './index'
-import process from 'node:process'
+		await creatium.copyDir({
+			input: getInitFiles({
+				name: res.name || dataName || 'my-cli',
+				description: dataDesc,
+				version: data?.version,
+				template: (res.template || flags.template || TEMP.ts) as Template,
+				data,
+			}),
+			output: res.output,
+		})
 
-cli.run( hideBin( process.argv ) ) 
-`
-		const sourceIndex = `import { Clippium } from '${coreName}'
-import { name, version } from '../package.json'
+		const installer = res.install || flags.installer
+		const editor = res.openEditor || flags.openEditor
 
-const cli = new Clippium( {
-	name,
-	version,
-	flags : {
-		help : {
-			type  : 'boolean',
-			desc  : 'Show help',
-			alias : [ 'h' ],
-		},
-	},
-})
-cli.fn    = async data => {
-	if ( data.flags.help ) return console.log( data.utils.getHelp() )
-}
-export default cli
+		if (installer && installer !== 'none')
+			await creatium.install({
+				installer,
+				input: res.output,
+			})
 
-		`
-
-		if ( !res.output ) throw new Error( 'Output directory not found' )
-
-		await creatium.copyDir( {
-			input : [
-				{
-					path    : 'package.json',
-					content : JSON.stringify( pkgContent, null, 2 ),
-				},
-				{
-					path    : res.template == TEMP.js ? 'src/index.js' : 'src/index.ts',
-					content : sourceIndex,
-				},
-				{
-					path    : res.template == TEMP.js ? 'src/bin.js' : 'src/bin.ts',
-					content : sourceBin,
-				},
-			],
-			output : res.output,
-		} )
-
-		if ( res.install ) await creatium.install( {
-			installer : res.install,
-			input     : res.output,
-		} )
-
-		if ( res.openEditor ) await creatium.openEditor( {
-			editor : res.openEditor,
-			input  : res.output,
-		} )
+		if (editor && editor !== 'none')
+			await creatium.openEditor({
+				editor,
+				input: res.output,
+			})
 		creatium.outro()
-
 	}
-
 }

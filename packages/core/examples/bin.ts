@@ -3,6 +3,6 @@
 import process from 'node:process'
 
 import { hideBin } from '../src'
-import { run }     from './index'
+import { run } from './index'
 
-await run( hideBin( process.argv ) )
+await run(hideBin(process.argv))

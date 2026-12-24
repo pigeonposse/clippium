@@ -29,6 +29,7 @@
 		"url": "https://github.com/angelespejo"
 	},
 	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -44,7 +45,9 @@
 	"scripts": {
 		"build": "unbuild",
 		"dev": "pnpx tsx examples/bin.ts",
-		"dev-web": "vite dev"
+		"dev-web": "vite dev",
+		"test": "vitest run src",
+		"test:types": "vitest --typecheck.only"
 	},
 	"devDependencies": {
 		"@clippium/_config": "workspace:*"
@@ -52,5 +55,8 @@
 	"publishConfig": {
 		"access": "public",
 		"registry": "https://registry.npmjs.org/"
+	},
+	"engines": {
+		"node": ">=22.13.0"
 	}
 }

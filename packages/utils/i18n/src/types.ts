@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/object-curly-newline */
 /**
  * Options for configuring i18n.
  *
@@ -21,15 +20,17 @@ export type I18nOpts = {
 			/**
 			 * Specify the namespace as the key and provide an object with translations as key-value pairs or nested objects.
 			 */
-			[namespace: string] : {
+			[namespace: string]: {
 				/**
 				 * Define translations using keys as identifiers and values as the translated strings or nested objects for further organization.
 				 */
-				[key: string] : string | object } }
+				[key: string]: string | object
+			}
+		}
 	}
 	/**
 	 * Default language.
 	 * If not set, gets the system language and takes the locales object's first language as the fallback language.
 	 */
-	defaultLocale? : string
+	defaultLocale?: string
 }

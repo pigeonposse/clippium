@@ -1,106 +1,90 @@
-
-import {
-	getHelp,
-	hideBin,
-} from '..'
-import {
-	Validate,
-	withValidation,
-} from './index'
+import { getHelp, hideBin } from '..'
+import { Validate, withValidation } from './index'
 import { data as _data } from '../../examples/data'
-import { Finder }        from '../_shared/finder'
-import { Parser }        from '../parser'
+import { Finder } from '../_shared/finder'
+import { Parser } from '../parser'
 
-const data = withValidation( {
+const data = withValidation({
 	..._data,
-	commands : {
+	commands: {
 		..._data.commands,
-		ANOTHER_COMMAND : {
-			desc        : 'Another command',
-			positionals : { ticket : {
-				desc      : 'ticket number',
-				type      : 'number',
-				required  : true,
-				transform : v => ( Number( v ) + 10 ),
-			} },
-			flags : { kien : {
-				type : 'number',
-				desc : 'Kien',
-			} },
+		ANOTHER_COMMAND: {
+			desc: 'Another command',
+			positionals: {
+				ticket: {
+					desc: 'ticket number',
+					type: 'number',
+					required: true,
+					transform: v => Number(v) + 10,
+				},
+			},
+			flags: {
+				kien: {
+					type: 'number',
+					desc: 'Kien',
+				},
+			},
 		},
-
 	},
-	flags : {
+	flags: {
 		..._data.flags,
-		STRING_FLAG : {
-			type : 'string',
-			desc : 'String flag',
+		STRING_FLAG: {
+			type: 'string',
+			desc: 'String flag',
 		},
-		NUMBER_FLAG : {
-			type : 'number',
-			desc : 'Number flag',
+		NUMBER_FLAG: {
+			type: 'number',
+			desc: 'Number flag',
 		},
-		BOOLEAN_FLAG : {
-			type    : 'boolean',
-			desc    : 'Boolean flag',
-			default : true,
+		BOOLEAN_FLAG: {
+			type: 'boolean',
+			desc: 'Boolean flag',
+			default: true,
 		},
-		ARRAY_FLAG : {
-			type : 'array',
-			desc : 'Array flag',
+		ARRAY_FLAG: {
+			type: 'array',
+			desc: 'Array flag',
 		},
-		OBJECT_FLAG : {
-			type : 'object',
-			desc : 'Object flag',
+		OBJECT_FLAG: {
+			type: 'object',
+			desc: 'Object flag',
 		},
-		CHOICES_FLAG : {
-			type    : 'choices',
-			desc    : 'Choices flag',
-			default : 1, // must be in choices
-			choices : [
-				1,
-				2,
-				3,
-				4,
-			],
+		CHOICES_FLAG: {
+			type: 'choices',
+			desc: 'Choices flag',
+			default: 1, // must be in choices
+			choices: [1, 2, 3, 4],
 		},
 	},
-} as const )
+} as const)
 
-const argv = hideBin( process.argv )
+const argv = hideBin(process.argv)
 
-const parser = new Parser( {
+const parser = new Parser({
 	data,
 	Finder,
-} )
-const parsed = parser.run( argv )
+})
+const parsed = parser.run(argv)
 
-const validate = new Validate( {
-	parsedData : parsed,
+const validate = new Validate({
+	parsedData: parsed,
 	Finder,
 	data,
-} )
+})
 try {
+	const validated = validate.run()
 
-	const validated = validate.run( )
-
-	const help = getHelp( {
+	const help = getHelp({
 		argv,
 		data,
-	} )
+	})
 
-	if ( validated.flags.help ) {
-
-		console.log( help )
-		process.exit( 0 )
-
+	if (validated.flags.help) {
+		console.log(help)
+		process.exit(0)
 	}
 
-	console.log( validated )
-
-}
-catch ( error ) {
-
-	console.error( error instanceof Error ? '\n' + error.message : error )
-
+	console.log(validated)
+} catch (error) {
+	console.error(error instanceof Error ? '\n' + error.message : error)
 }

@@ -1,9 +1,9 @@
-import { config }            from '@clippium/_config/unbuild'
+import { config } from '@clippium/_config/unbuild'
 import { defineBuildConfig } from 'unbuild'
 
-export default defineBuildConfig( [
+export default defineBuildConfig([
 	{
 		...config,
-		entries : [ 'index.ts' ],
+		entries: ['index.ts'],
 	},
-] )
+])

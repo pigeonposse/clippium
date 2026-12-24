@@ -11,28 +11,11 @@
 	"files.autoSave": "onFocusChange",
 	"editor.codeActionsOnSave": {
 		"source.fixAll": "explicit",
-		"source.fixAll.eslint": "explicit",
+		"source.fixAll.oxc": "explicit",
 		"source.fixAll.stylelint": "explicit"
 	},
-	"eslint.useFlatConfig": true,
-	"eslint.validate": [
-		"javascript",
-		"javascriptreact",
-		"typescript",
-		"typescriptreact",
-		"markdown",
-		"json",
-		"jsonc",
-		"json5",
-		"yaml",
-		"toml",
-		"html",
-		"css",
-		"scss",
-		"less",
-		"svelte",
-		"vue"
-	],
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
 	"javascript.updateImportsOnFileMove.enabled": "always",
 	"[markdown]": {
 		"editor.formatOnSave": true,
@@ -42,7 +25,7 @@
 	"terminal.integrated.profiles.linux": {
 		"zsh": {
 			"path": "/bin/zsh"
-		},
+		}
 	},
 	"editor.tabSize": 4,
 	"typescript.tsdk": "node_modules/typescript/lib"

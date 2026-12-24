@@ -1,197 +1,121 @@
-import {
-	isBrowser,
-	joinPath,
-} from './sys'
-
-const getCachePath = async ( name: string ) => {
-
-	if ( isBrowser ) throw new Error( 'getCachePath is not supported in the browser' )
-
-	if ( typeof name !== 'string' )
-		throw new TypeError( `Expected a string, got ${typeof name}` )
-
-	const { homedir } = await import( 'node:os' )
-	const {
-		env, platform,
-	} = await import( 'node:process' )
-
-	if ( platform === 'darwin' ) return await joinPath( homedir(), 'Library', 'Caches', name )
-	if ( platform === 'win32' ) return await joinPath( env.LOCALAPPDATA || await joinPath( homedir(), 'AppData', 'Local' ), name, 'Cache' )
-
-	return env.XDG_CACHE_HOME || await joinPath( homedir(), '.cache' )
-
-}
+import { isBrowser, getCachePath } from './sys'
 
 type CacheValue<T> = {
-	value      : T
-	expiresAt? : number // timestamp en ms
+	value: T
+	expiresAt?: number
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type CacheDefault = Record<string, any>
+type CacheRecord = Record<string, CacheValue<unknown>>
 
-export class Cache<Data extends CacheDefault = CacheDefault> {
+export class Cache<Data extends Record<string, unknown> = Record<string, unknown>> {
+	readonly #id: string
 
-	readonly #id : string
-
-	constructor(
-		id: string,
-	) {
-
+	constructor(id: string) {
 		this.#id = id
+	}
 
+	#getKey(key: keyof Data) {
+		return `${this.#id}:${String(key)}`
 	}
 
 	async #getFile() {
-
-		return await getCachePath( this.#id + '.json' )
-
+		return await getCachePath(this.#id + '.json')
 	}
 
-	async set<D extends Data>( key: keyof D, value: D[keyof D], ttlMs?: number ): Promise<void> {
+	async #readFile(cacheFile: string): Promise<CacheRecord> {
+		try {
+			const { readFile } = await import('node:fs/promises')
+			const content = await readFile(cacheFile, 'utf-8')
+			const parsed = JSON.parse(content)
+			return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
+		} catch {
+			return {}
+		}
+	}
 
-		const record: CacheValue<D[keyof D]> = {
+	async #writeFile(cacheFile: string, cache: CacheRecord) {
+		const { mkdir, rename, writeFile } = await import('node:fs/promises')
+		const { dirname } = await import('node:path')
+		await mkdir(dirname(cacheFile), { recursive: true })
+		const tempFile = `${cacheFile}.${process.pid}.${Date.now()}.tmp`
+		await writeFile(tempFile, JSON.stringify(cache, null, 2), 'utf-8')
+		await rename(tempFile, cacheFile)
+	}
+
+	async set<K extends keyof Data>(key: K, value: Data[K], ttlMs?: number): Promise<void> {
+		const record: CacheValue<Data[K]> = {
 			value,
-			expiresAt : ttlMs ? Date.now() + ttlMs : undefined,
+			expiresAt: ttlMs ? Date.now() + ttlMs : undefined,
 		}
-		const serialized                     = JSON.stringify( record )
 
-		if ( isBrowser ) localStorage.setItem( key as string, serialized )
+		if (isBrowser) localStorage.setItem(this.#getKey(key), JSON.stringify(record))
 		else {
-
-			const {
-				readFile, writeFile, access,
-			} = await import( 'node:fs/promises' )
-			const { constants } = await import( 'node:fs' )
-			const cacheFile     = await this.#getFile()
-			// @ts-ignore
-			let cache: Record<keyof D, CacheValue<D[keyof D]>> = {}
-
-			try {
-
-				await access( cacheFile, constants.F_OK )
-				const content = await readFile( cacheFile, 'utf-8' )
-				cache         = JSON.parse( content )
-
-			}
-			catch {
-				// empty
-			}
-
-			cache[key] = record
-			await writeFile( cacheFile, JSON.stringify( cache, null, 2 ), 'utf-8' )
-
+			const cacheFile = await this.#getFile()
+			const cache = await this.#readFile(cacheFile)
+			cache[String(key)] = record
+			await this.#writeFile(cacheFile, cache)
 		}
-
 	}
 
-	async get<K extends keyof Data>( key: K ): Promise<Data[K] | undefined> {
-
+	async get<K extends keyof Data>(key: K): Promise<Data[K] | undefined> {
 		const now = Date.now()
 
-		if ( isBrowser ) {
-
-			const item = localStorage.getItem( key as string )
-			if ( !item ) return undefined
+		if (isBrowser) {
+			const item = localStorage.getItem(this.#getKey(key))
+			if (!item) return undefined
 
 			try {
-
-				const record: CacheValue<Data[K]> = JSON.parse( item )
-				if ( record.expiresAt && record.expiresAt < now ) {
-
-					localStorage.removeItem( key as string )
+				const record: CacheValue<Data[K]> = JSON.parse(item)
+				if (record.expiresAt && record.expiresAt < now) {
+					localStorage.removeItem(this.#getKey(key))
 					return undefined
-
 				}
 				return record.value
-
-			}
-			catch {
-
+			} catch {
 				return undefined
-
 			}
-
-		}
-		else {
-
-			const {
-				readFile, writeFile, access,
-			} = await import( 'fs/promises' )
-			const { constants } = await import( 'fs' )
-
-			try {
-
-				const cacheFile = await this.#getFile()
-
-				await access( cacheFile, constants.F_OK )
-				const content                                        = await readFile( cacheFile, 'utf-8' )
-				const cache: Record<keyof Data, CacheValue<Data[K]>> = JSON.parse( content )
-
-				const record = cache[key]
-				if ( !record ) return undefined
-
-				if ( record.expiresAt && record.expiresAt < now ) {
-
-					delete cache[key]
-					await writeFile( cacheFile, JSON.stringify( cache, null, 2 ), 'utf-8' )
-					return undefined
-
-				}
-
-				return record.value
-
-			}
-			catch {
-
-				return undefined
-
-			}
-
 		}
 
+		const cacheFile = await this.#getFile()
+		const cache = await this.#readFile(cacheFile)
+		const record = cache[String(key)] as CacheValue<Data[K]> | undefined
+		if (!record) return undefined
+
+		if (record.expiresAt && record.expiresAt < now) {
+			delete cache[String(key)]
+			await this.#writeFile(cacheFile, cache)
+			return undefined
+		}
+
+		return record.value
 	}
 
-	async clear( key?: keyof Data ): Promise<void> {
-
-		if ( isBrowser ) {
-
-			if ( key ) localStorage.removeItem( key as string )
-			else localStorage.clear()
-
-		}
-		else {
-
-			const {
-				readFile, writeFile, unlink, access,
-			} = await import( 'node:fs/promises' )
-			const { constants } = await import( 'node:fs' )
-
-			try {
-
-				const cacheFile = await this.#getFile()
-				await access( cacheFile, constants.F_OK )
-
-				if ( key ) {
-
-					const content = await readFile( cacheFile, 'utf-8' )
-					const cache   = JSON.parse( content )
-					delete cache[key]
-					await writeFile( cacheFile, JSON.stringify( cache, null, 2 ), 'utf-8' )
-
+	async clear(key?: keyof Data): Promise<void> {
+		if (isBrowser) {
+			if (key) localStorage.removeItem(this.#getKey(key))
+			else {
+				const prefix = `${this.#id}:`
+				const keys: string[] = []
+				for (let i = 0; i < localStorage.length; i++) {
+					const itemKey = localStorage.key(i)
+					if (itemKey?.startsWith(prefix)) keys.push(itemKey)
 				}
-				else {
-
-					await unlink( cacheFile )
-
-				}
-
+				for (const itemKey of keys) localStorage.removeItem(itemKey)
 			}
-			catch {
-				// ignore
-			}
-
+			return
 		}
 
+		const { unlink } = await import('node:fs/promises')
+		const cacheFile = await this.#getFile()
+
+		try {
+			if (key) {
+				const cache = await this.#readFile(cacheFile)
+				if (!(String(key) in cache)) return
+				delete cache[String(key)]
+				await this.#writeFile(cacheFile, cache)
+			} else await unlink(cacheFile)
+		} catch {
+			// ignore missing cache file
+		}
 	}
-
 }

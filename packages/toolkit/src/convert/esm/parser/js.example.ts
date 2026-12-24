@@ -17,4 +17,4 @@ export function add(a, b) {
 export default () => {}
 `
 
-console.dir( await parseFunctionJavascript( code, 'add' ), { depth: null } )
+console.dir(await parseFunctionJavascript(code, 'add'), { depth: null })

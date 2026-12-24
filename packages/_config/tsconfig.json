@@ -3,6 +3,7 @@
 		"target": "es2022",
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
+		"lib": ["ES2024", "DOM"],
 		/**
 		 * Options.
 		 */
@@ -33,7 +34,8 @@
 		"importHelpers": true,
 		"removeComments": false,
 		"allowSyntheticDefaultImports": true,
-		"outDir": "./dist",
+		"outDir": "./dist"
 		// "baseUrl": "./src"
 	},
+	"exclude": ["**/*.test.ts", "**/*.test-d.ts", "**/*.example.*", "**/node_modules/**", "**/dist/**"]
 }

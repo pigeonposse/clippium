@@ -2,20 +2,144 @@
 
 ## Classes
 
-### Converter\<Plugins\>
+### Add
+
+#### Constructors
+
+##### Constructor
+
+```ts
+new Add(data: FnData<ClippiumData>, plugins?: Plugins): Add;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | `FnData`\<`ClippiumData`\> |
+| `plugins?` | [`Plugins`](#plugins) |
+
+###### Returns
+
+[`Add`](#add)
+
+#### Methods
+
+##### generate()
+
+```ts
+generate(): Promise<void>;
+```
+
+###### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### Converter
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `Plugins` *extends* \{\} |
+| <a id="type-parameter-plugins"></a> `Plugins` *extends* \{ \[`k`: `string`\]: \{ `convert?`: \{ `fromData?`: `Prettify`\<`PluginCmdSharedOpts` & \{ `flags?`: `From`; `fn`: (`utils`: `PluginUtils`\<`From`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \}\>; `toData?`: `Prettify`\<`PluginCmdSharedOpts` & \{ `flags?`: `To`; `fn`: (`utils`: `PluginUtils`\<`To`\> & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; \}\>; \}; `desc?`: `string`; `docs?`: `Prettify`\<`PluginCmdSharedOpts` & \{ `flags?`: `Docs`; `fn`: (`utils`: `PluginUtils`\<`Docs`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \}\>; `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `more?`: `string`; \}; \} |
 
 #### Constructors
 
-##### new Converter()
+##### Constructor
 
 ```ts
-new Converter<Plugins>(plugins: Plugins, fnData: FnData<ClippiumData>): Converter<Plugins>
+new Converter<Plugins extends {
+[k: string]: {
+  convert?: {
+     fromData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: any;
+        fn: (utils: {
+           flags:   | {
+            [key: ...]: ...;
+            }
+              | {
+            [key: ...]: ...;
+            };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => ...;
+              getVersion: () => ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: ClippiumData;
+        }) => Promise<string>;
+        more?: string;
+     };
+     toData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: any;
+        fn: (utils: {
+           flags:   | {
+            [key: ...]: ...;
+            }
+              | {
+            [key: ...]: ...;
+            };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => ...;
+              getVersion: () => ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: string;
+        }) => Promise<ClippiumData>;
+        more?: string;
+     };
+  };
+  desc?: string;
+  docs?: {
+     examples?: {
+        desc: string;
+        value: string;
+     }[];
+     flags?: any;
+     fn: (utils: {
+        flags:   | {
+         [key: string]: any;
+         }
+           | {
+         [key: string]: any;
+         };
+        utils: {
+           argv: Argv;
+           config: ClippiumConfig;
+           data: ClippiumData;
+           getHelp: () => string;
+           getVersion: () => string | undefined;
+           parsedArgv: ParsedArgv;
+        };
+      } & {
+        input: ClippiumData;
+     }) => Promise<string>;
+     more?: string;
+  };
+  examples?: {
+     desc: string;
+     value: string;
+  }[];
+  more?: string;
+};
+}>(plugins: Plugins, fnData: FnData<ClippiumData>): Converter<Plugins>;
 ```
 
 ###### Parameters
@@ -27,14 +151,14 @@ new Converter<Plugins>(plugins: Plugins, fnData: FnData<ClippiumData>): Converte
 
 ###### Returns
 
-[`Converter`](#converterplugins)\<`Plugins`\>
+[`Converter`](#converter)\<`Plugins`\>
 
 #### Methods
 
 ##### fromData()
 
 ```ts
-fromData(key: string): Promise<void>
+fromData(key: string): Promise<void>;
 ```
 
 ###### Parameters
@@ -50,7 +174,7 @@ fromData(key: string): Promise<void>
 ##### toData()
 
 ```ts
-toData(key: string): Promise<void>
+toData(key: string): Promise<void>;
 ```
 
 ###### Parameters
@@ -66,7 +190,143 @@ toData(key: string): Promise<void>
 ##### toDataSchema()
 
 ```ts
-toDataSchema(key: string): Promise<void>
+toDataSchema(key: string): Promise<void>;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+###### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### Docs
+
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-plugins-1"></a> `Plugins` *extends* \{ \[`k`: `string`\]: \{ `convert?`: \{ `fromData?`: `Prettify`\<`PluginCmdSharedOpts` & \{ `flags?`: `From`; `fn`: (`utils`: `PluginUtils`\<`From`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \}\>; `toData?`: `Prettify`\<`PluginCmdSharedOpts` & \{ `flags?`: `To`; `fn`: (`utils`: `PluginUtils`\<`To`\> & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; \}\>; \}; `desc?`: `string`; `docs?`: `Prettify`\<`PluginCmdSharedOpts` & \{ `flags?`: `Docs`; `fn`: (`utils`: `PluginUtils`\<`Docs`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \}\>; `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `more?`: `string`; \}; \} |
+
+#### Constructors
+
+##### Constructor
+
+```ts
+new Docs<Plugins extends {
+[k: string]: {
+  convert?: {
+     fromData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: any;
+        fn: (utils: {
+           flags:   | {
+            [key: ...]: ...;
+            }
+              | {
+            [key: ...]: ...;
+            };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => ...;
+              getVersion: () => ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: ClippiumData;
+        }) => Promise<string>;
+        more?: string;
+     };
+     toData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: any;
+        fn: (utils: {
+           flags:   | {
+            [key: ...]: ...;
+            }
+              | {
+            [key: ...]: ...;
+            };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => ...;
+              getVersion: () => ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: string;
+        }) => Promise<ClippiumData>;
+        more?: string;
+     };
+  };
+  desc?: string;
+  docs?: {
+     examples?: {
+        desc: string;
+        value: string;
+     }[];
+     flags?: any;
+     fn: (utils: {
+        flags:   | {
+         [key: string]: any;
+         }
+           | {
+         [key: string]: any;
+         };
+        utils: {
+           argv: Argv;
+           config: ClippiumConfig;
+           data: ClippiumData;
+           getHelp: () => string;
+           getVersion: () => string | undefined;
+           parsedArgv: ParsedArgv;
+        };
+      } & {
+        input: ClippiumData;
+     }) => Promise<string>;
+     more?: string;
+  };
+  examples?: {
+     desc: string;
+     value: string;
+  }[];
+  more?: string;
+};
+}>(plugins: Plugins, fnData: FnData<ClippiumData>): Docs<Plugins>;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `plugins` | `Plugins` |
+| `fnData` | `FnData`\<`ClippiumData`\> |
+
+###### Returns
+
+[`Docs`](#docs)\<`Plugins`\>
+
+#### Methods
+
+##### run()
+
+```ts
+run(key: string): Promise<void>;
 ```
 
 ###### Parameters
@@ -89,10 +349,10 @@ toDataSchema(key: string): Promise<void>
 
 #### Constructors
 
-##### new ESMFunctions()
+##### Constructor
 
 ```ts
-new ESMFunctions(): ESMFunctions
+new ESMFunctions(): ESMFunctions;
 ```
 
 ###### Returns
@@ -105,8 +365,8 @@ new ESMFunctions(): ESMFunctions
 
 ```ts
 convertToData(i: Input, opts?: {
-  name: string;
-}): Promise<ClippiumData>
+  name?: string;
+}): Promise<ClippiumData>;
 ```
 
 ###### Parameters
@@ -114,8 +374,8 @@ convertToData(i: Input, opts?: {
 | Parameter | Type |
 | ------ | ------ |
 | `i` | `Input` |
-| `opts`? | `object` |
-| `opts.name`? | `string` |
+| `opts?` | \{ `name?`: `string`; \} |
+| `opts.name?` | `string` |
 
 ###### Returns
 
@@ -127,7 +387,7 @@ convertToData(i: Input, opts?: {
 
 ***
 
-### JSONSchemaGneneric
+### GraphQL
 
 #### Implements
 
@@ -135,25 +395,24 @@ convertToData(i: Input, opts?: {
 
 #### Constructors
 
-##### new JSONSchemaGneneric()
+##### Constructor
 
 ```ts
-new JSONSchemaGneneric(): JSONSchemaGneneric
+new GraphQL(): GraphQL;
 ```
 
 ###### Returns
 
-[`JSONSchemaGneneric`](#jsonschemagneneric)
+[`GraphQL`](#graphql)
 
 #### Methods
 
 ##### convertFromData()
 
 ```ts
-convertFromData(input: ClippiumData, opts?: {
-  output: string;
-  type: SchemaType;
-}): Promise<string>
+convertFromData(input: ClippiumData, _opts?: {
+  output?: string;
+}): Promise<string>;
 ```
 
 ###### Parameters
@@ -161,9 +420,91 @@ convertFromData(input: ClippiumData, opts?: {
 | Parameter | Type |
 | ------ | ------ |
 | `input` | `ClippiumData` |
-| `opts`? | `object` |
-| `opts.output`? | `string` |
-| `opts.type`? | `SchemaType` |
+| `_opts?` | \{ `output?`: `string`; \} |
+| `_opts.output?` | `string` |
+
+###### Returns
+
+`Promise`\<`string`\>
+
+###### Implementation of
+
+`CreateInterface.convertFromData`
+
+***
+
+### Init
+
+#### Constructors
+
+##### Constructor
+
+```ts
+new Init(data: FnData<ClippiumData>, plugins?: Plugins): Init;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | `FnData`\<`ClippiumData`\> |
+| `plugins?` | [`Plugins`](#plugins) |
+
+###### Returns
+
+[`Init`](#init)
+
+#### Methods
+
+##### generate()
+
+```ts
+generate(): Promise<void>;
+```
+
+###### Returns
+
+`Promise`\<`void`\>
+
+***
+
+### JSONSchemaGeneric
+
+#### Implements
+
+- `CreateInterface`
+
+#### Constructors
+
+##### Constructor
+
+```ts
+new JSONSchemaGeneric(): JSONSchemaGeneric;
+```
+
+###### Returns
+
+[`JSONSchemaGeneric`](#jsonschemageneric)
+
+#### Methods
+
+##### convertFromData()
+
+```ts
+convertFromData(input: ClippiumData, opts?: {
+  output?: string;
+  type?: SchemaType;
+}): Promise<string>;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | `ClippiumData` |
+| `opts?` | \{ `output?`: `string`; `type?`: `SchemaType`; \} |
+| `opts.output?` | `string` |
+| `opts.type?` | `SchemaType` |
 
 ###### Returns
 
@@ -176,7 +517,7 @@ convertFromData(input: ClippiumData, opts?: {
 ##### convertToData()
 
 ```ts
-convertToData(i: Input): Promise<ClippiumData>
+convertToData(i: Input): Promise<ClippiumData>;
 ```
 
 ###### Parameters
@@ -199,10 +540,10 @@ convertToData(i: Input): Promise<ClippiumData>
 
 #### Constructors
 
-##### new Markdown()
+##### Constructor
 
 ```ts
-new Markdown(): Markdown
+new Markdown(): Markdown;
 ```
 
 ###### Returns
@@ -214,7 +555,7 @@ new Markdown(): Markdown
 ##### getDocs()
 
 ```ts
-getDocs(input: ClippiumData, opts?: DocsConfig): Promise<string>
+getDocs(input: ClippiumData, opts?: DocsConfig): Promise<string>;
 ```
 
 Retrieves and processes documentation data from the given ClippiumData input.
@@ -224,7 +565,7 @@ Retrieves and processes documentation data from the given ClippiumData input.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `input` | `ClippiumData` | The ClippiumData object that contains the documentation data. |
-| `opts`? | `DocsConfig` | Optional configuration for the documentation. |
+| `opts?` | `DocsConfig` | Optional configuration for the documentation. |
 
 ###### Returns
 
@@ -242,10 +583,10 @@ A promise that resolves to a string representing the processed documentation.
 
 #### Constructors
 
-##### new OpenAPI()
+##### Constructor
 
 ```ts
-new OpenAPI(): OpenAPI
+new OpenAPI(): OpenAPI;
 ```
 
 ###### Returns
@@ -257,14 +598,20 @@ new OpenAPI(): OpenAPI
 ##### convertFromData()
 
 ```ts
-convertFromData(_input: ClippiumData): Promise<string>
+convertFromData(input: ClippiumData, opts?: {
+  openapiVersion?: string;
+  output?: string;
+}): Promise<string>;
 ```
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `_input` | `ClippiumData` |
+| `input` | `ClippiumData` |
+| `opts?` | \{ `openapiVersion?`: `string`; `output?`: `string`; \} |
+| `opts.openapiVersion?` | `string` |
+| `opts.output?` | `string` |
 
 ###### Returns
 
@@ -277,7 +624,7 @@ convertFromData(_input: ClippiumData): Promise<string>
 ##### convertToData()
 
 ```ts
-convertToData(i: Input, opts?: ParserOptions): Promise<ClippiumData>
+convertToData(i: Input, opts?: ParserOptions): Promise<ClippiumData>;
 ```
 
 ###### Parameters
@@ -285,7 +632,7 @@ convertToData(i: Input, opts?: ParserOptions): Promise<ClippiumData>
 | Parameter | Type |
 | ------ | ------ |
 | `i` | `Input` |
-| `opts`? | `ParserOptions` |
+| `opts?` | `ParserOptions` |
 
 ###### Returns
 
@@ -298,7 +645,7 @@ convertToData(i: Input, opts?: ParserOptions): Promise<ClippiumData>
 ##### validate()
 
 ```ts
-validate(i: any): Promise<JSONSchema7>
+validate(i: any): Promise<JSONSchema7>;
 ```
 
 ###### Parameters
@@ -313,6 +660,72 @@ validate(i: any): Promise<JSONSchema7>
 
 ***
 
+### Postman
+
+#### Implements
+
+- `CreateInterface`
+
+#### Constructors
+
+##### Constructor
+
+```ts
+new Postman(): Postman;
+```
+
+###### Returns
+
+[`Postman`](#postman)
+
+#### Methods
+
+##### convertFromData()
+
+```ts
+convertFromData(input: ClippiumData, opts?: {
+  output?: string;
+}): Promise<string>;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `input` | `ClippiumData` |
+| `opts?` | \{ `output?`: `string`; \} |
+| `opts.output?` | `string` |
+
+###### Returns
+
+`Promise`\<`string`\>
+
+###### Implementation of
+
+`CreateInterface.convertFromData`
+
+##### convertToData()
+
+```ts
+convertToData(i: Input): Promise<ClippiumData>;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `i` | `Input` |
+
+###### Returns
+
+`Promise`\<`ClippiumData`\>
+
+###### Implementation of
+
+`CreateInterface.convertToData`
+
+***
+
 ### TypeScript
 
 #### Implements
@@ -321,10 +734,10 @@ validate(i: any): Promise<JSONSchema7>
 
 #### Constructors
 
-##### new TypeScript()
+##### Constructor
 
 ```ts
-new TypeScript(): TypeScript
+new TypeScript(): TypeScript;
 ```
 
 ###### Returns
@@ -337,9 +750,9 @@ new TypeScript(): TypeScript
 
 ```ts
 convertFromData(i: ClippiumData, opts: {
-  asConst: boolean;
-  type: string;
-}): Promise<string>
+  asConst?: boolean;
+  type?: string;
+}): Promise<string>;
 ```
 
 ###### Parameters
@@ -347,9 +760,9 @@ convertFromData(i: ClippiumData, opts: {
 | Parameter | Type |
 | ------ | ------ |
 | `i` | `ClippiumData` |
-| `opts` | `object` |
-| `opts.asConst`? | `boolean` |
-| `opts.type`? | `string` |
+| `opts` | \{ `asConst?`: `boolean`; `type?`: `string`; \} |
+| `opts.asConst?` | `boolean` |
+| `opts.type?` | `string` |
 
 ###### Returns
 
@@ -363,9 +776,9 @@ convertFromData(i: ClippiumData, opts: {
 
 ```ts
 convertToData(i: Input, opts: {
-  tsconfig: string;
+  tsconfig?: string;
   type: string;
-}): Promise<ClippiumData>
+}): Promise<ClippiumData>;
 ```
 
 ###### Parameters
@@ -373,8 +786,8 @@ convertToData(i: Input, opts: {
 | Parameter | Type |
 | ------ | ------ |
 | `i` | `Input` |
-| `opts` | `object` |
-| `opts.tsconfig`? | `string` |
+| `opts` | \{ `tsconfig?`: `string`; `type`: `string`; \} |
+| `opts.tsconfig?` | `string` |
 | `opts.type` | `string` |
 
 ###### Returns
@@ -387,36 +800,277 @@ convertToData(i: Input, opts: {
 
 ## Functions
 
+### convertFromData()
+
+```ts
+function convertFromData(opts: {
+  flags?: PluginFlags;
+  input: ClippiumData;
+  key: string;
+  plugins: Plugins;
+  utils?: unknown;
+}): Promise<string>;
+```
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts` | \{ `flags?`: `PluginFlags`; `input`: `ClippiumData`; `key`: `string`; `plugins`: [`Plugins`](#plugins); `utils?`: `unknown`; \} |
+| `opts.flags?` | `PluginFlags` |
+| `opts.input` | `ClippiumData` |
+| `opts.key` | `string` |
+| `opts.plugins` | [`Plugins`](#plugins) |
+| `opts.utils?` | `unknown` |
+
+#### Returns
+
+`Promise`\<`string`\>
+
+***
+
+### convertToData()
+
+```ts
+function convertToData(opts: {
+  flags?: PluginFlags;
+  input: string;
+  key: string;
+  plugins: Plugins;
+  utils?: unknown;
+}): Promise<ClippiumData>;
+```
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `opts` | \{ `flags?`: `PluginFlags`; `input`: `string`; `key`: `string`; `plugins`: [`Plugins`](#plugins); `utils?`: `unknown`; \} |
+| `opts.flags?` | `PluginFlags` |
+| `opts.input` | `string` |
+| `opts.key` | `string` |
+| `opts.plugins` | [`Plugins`](#plugins) |
+| `opts.utils?` | `unknown` |
+
+#### Returns
+
+`Promise`\<`ClippiumData`\>
+
+***
+
 ### createPlugin()
 
 ```ts
-function createPlugin<To, From, Docs>(plugin: Plugin<To, From, Docs>): Plugin<To, From, Docs>
+function createPlugin<To extends Flags$2 | undefined, From extends Flags$2 | undefined, Docs extends Flags$2 | undefined>(plugin: {
+  convert?: {
+     fromData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: From;
+        fn: (utils: {
+           flags: { [K in string | number | symbol]: ((...) & (...))[K] };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => string;
+              getVersion: () => ... | ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: ClippiumData;
+        }) => Promise<string>;
+        more?: string;
+     };
+     toData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: To;
+        fn: (utils: {
+           flags: { [K in string | number | symbol]: ((...) & (...))[K] };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => string;
+              getVersion: () => ... | ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: string;
+        }) => Promise<ClippiumData>;
+        more?: string;
+     };
+  };
+  desc?: string;
+  docs?: {
+     examples?: {
+        desc: string;
+        value: string;
+     }[];
+     flags?: Docs;
+     fn: (utils: {
+        flags: { [K in string | number | symbol]: (_InferedFlags<{ flags: ... }> & { [k: string]: any })[K] };
+        utils: {
+           argv: Argv;
+           config: ClippiumConfig;
+           data: ClippiumData;
+           getHelp: () => string;
+           getVersion: () => string | undefined;
+           parsedArgv: ParsedArgv;
+        };
+      } & {
+        input: ClippiumData;
+     }) => Promise<string>;
+     more?: string;
+  };
+  examples?: {
+     desc: string;
+     value: string;
+  }[];
+  more?: string;
+}): {
+  convert?: {
+     fromData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: From;
+        fn: (utils: {
+           flags: { [K in string | number | symbol]: ((...) & (...))[K] };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => string;
+              getVersion: () => ... | ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: ClippiumData;
+        }) => Promise<string>;
+        more?: string;
+     };
+     toData?: {
+        examples?: {
+           desc: string;
+           value: string;
+        }[];
+        flags?: To;
+        fn: (utils: {
+           flags: { [K in string | number | symbol]: ((...) & (...))[K] };
+           utils: {
+              argv: Argv;
+              config: ClippiumConfig;
+              data: ClippiumData;
+              getHelp: () => string;
+              getVersion: () => ... | ...;
+              parsedArgv: ParsedArgv;
+           };
+         } & {
+           input: string;
+        }) => Promise<ClippiumData>;
+        more?: string;
+     };
+  };
+  desc?: string;
+  docs?: {
+     examples?: {
+        desc: string;
+        value: string;
+     }[];
+     flags?: Docs;
+     fn: (utils: {
+        flags: { [K in string | number | symbol]: (_InferedFlags<{ flags: ... }> & { [k: string]: any })[K] };
+        utils: {
+           argv: Argv;
+           config: ClippiumConfig;
+           data: ClippiumData;
+           getHelp: () => string;
+           getVersion: () => string | undefined;
+           parsedArgv: ParsedArgv;
+        };
+      } & {
+        input: ClippiumData;
+     }) => Promise<string>;
+     more?: string;
+  };
+  examples?: {
+     desc: string;
+     value: string;
+  }[];
+  more?: string;
+};
 ```
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `To` *extends* `undefined` \| `Flags$2` |
-| `From` *extends* `undefined` \| `Flags$2` |
-| `Docs` *extends* `undefined` \| `Flags$2` |
+| <a id="type-parameter-to-1"></a> `To` *extends* `Flags$2` \| `undefined` |
+| <a id="type-parameter-from-1"></a> `From` *extends* `Flags$2` \| `undefined` |
+| <a id="type-parameter-docs-1"></a> `Docs` *extends* `Flags$2` \| `undefined` |
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `plugin` | [`Plugin`](#pluginto-from-docs)\<`To`, `From`, `Docs`\> |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `plugin` | \{ `convert?`: \{ `fromData?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `From`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \}; `toData?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `To`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; `more?`: `string`; \}; \}; `desc?`: `string`; `docs?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `Docs`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: (\_InferedFlags\<\{ flags: ... \}\> & \{ \[k: string\]: any \})\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => `string` \| `undefined`; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \}; `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `more?`: `string`; \} | - |
+| `plugin.convert?` | \{ `fromData?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `From`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \}; `toData?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `To`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; `more?`: `string`; \}; \} | Convert function for plugin |
+| `plugin.convert.fromData?` | \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `From`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \} | - |
+| `plugin.convert.fromData.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `plugin.convert.fromData.flags?` | `From` | Add custom flags for use in plugin command |
+| `plugin.convert.fromData.fn` | (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\> | - |
+| `plugin.convert.fromData.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
+| `plugin.convert.toData?` | \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `To`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; `more?`: `string`; \} | - |
+| `plugin.convert.toData.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `plugin.convert.toData.flags?` | `To` | Add custom flags for use in plugin command |
+| `plugin.convert.toData.fn` | (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\> | - |
+| `plugin.convert.toData.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
+| `plugin.desc?` | `string` | Plugin description |
+| `plugin.docs?` | \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `Docs`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: (\_InferedFlags\<\{ flags: ... \}\> & \{ \[k: string\]: any \})\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => `string` \| `undefined`; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \} | Docs function for plugin |
+| `plugin.docs.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `plugin.docs.flags?` | `Docs` | Add custom flags for use in plugin command |
+| `plugin.docs.fn` | (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: (\_InferedFlags\<\{ flags: ... \}\> & \{ \[k: string\]: any \})\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => `string` \| `undefined`; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\> | - |
+| `plugin.docs.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
+| `plugin.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `plugin.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
 
 #### Returns
 
-[`Plugin`](#pluginto-from-docs)\<`To`, `From`, `Docs`\>
+| Name | Type | Description |
+| ------ | ------ | ------ |
+| `convert?` | \{ `fromData?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `From`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \}; `toData?`: \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `To`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; `more?`: `string`; \}; \} | Convert function for plugin |
+| `convert.fromData?` | \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `From`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \} | - |
+| `convert.fromData.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `convert.fromData.flags?` | `From` | Add custom flags for use in plugin command |
+| `convert.fromData.fn()` | (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\> | - |
+| `convert.fromData.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
+| `convert.toData?` | \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `To`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; `more?`: `string`; \} | - |
+| `convert.toData.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `convert.toData.flags?` | `To` | Add custom flags for use in plugin command |
+| `convert.toData.fn()` | (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: ((...) & (...))\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => ... \| ...; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\> | - |
+| `convert.toData.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
+| `desc?` | `string` | Plugin description |
+| `docs?` | \{ `examples?`: \{ `desc`: `string`; `value`: `string`; \}[]; `flags?`: `Docs`; `fn`: (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: (\_InferedFlags\<\{ flags: ... \}\> & \{ \[k: string\]: any \})\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => `string` \| `undefined`; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; `more?`: `string`; \} | Docs function for plugin |
+| `docs.examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `docs.flags?` | `Docs` | Add custom flags for use in plugin command |
+| `docs.fn()` | (`utils`: \{ `flags`: \{ \[K in string \| number \| symbol\]: (\_InferedFlags\<\{ flags: ... \}\> & \{ \[k: string\]: any \})\[K\] \}; `utils`: \{ `argv`: `Argv`; `config`: `ClippiumConfig`; `data`: `ClippiumData`; `getHelp`: () => `string`; `getVersion`: () => `string` \| `undefined`; `parsedArgv`: `ParsedArgv`; \}; \} & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\> | - |
+| `docs.more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
+| `examples?` | \{ `desc`: `string`; `value`: `string`; \}[] | Examples of the command |
+| `more?` | `string` | Extra Information about the command. Used for documentation purposes **Examples** `"See `$0 man` for more information"` `"Bugs: https://github.com/clippium/clippium/issues"` |
 
 ***
 
 ### defineConfig()
 
 ```ts
-function defineConfig<C>(config: C): C
+function defineConfig<C extends Config>(config: C): C;
 ```
 
 Defines and returns the provided configuration object.
@@ -425,7 +1079,7 @@ Defines and returns the provided configuration object.
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `C` *extends* [`Config`](#config) | Must extend from Config. |
+| <a id="type-parameter-c"></a> `C` *extends* [`Config`](#config) | Must extend from Config. |
 
 #### Parameters
 
@@ -441,10 +1095,28 @@ Defines and returns the provided configuration object.
 
 ***
 
+### getConverters()
+
+```ts
+function getConverters(plugins: Plugins): string[];
+```
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `plugins` | [`Plugins`](#plugins) |
+
+#### Returns
+
+`string`[]
+
+***
+
 ### run()
 
 ```ts
-function run(args: string[]): Promise<void>
+function run(args: string[]): Promise<void>;
 ```
 
 The main function to run the CLI.
@@ -466,7 +1138,7 @@ The main function to run the CLI.
 ### AnyPlugin
 
 ```ts
-type AnyPlugin: Plugin<Any, Any, Any>;
+type AnyPlugin = Plugin<Any, Any, Any>;
 ```
 
 ***
@@ -474,83 +1146,65 @@ type AnyPlugin: Plugin<Any, Any, Any>;
 ### Config
 
 ```ts
-type Config: {
+type Config = {
   plugin: Plugins;
 };
 ```
 
-#### Type declaration
+#### Properties
 
-| Name | Type | Description |
-| ------ | ------ | ------ |
-| `plugin` | [`Plugins`](#plugins) | Set plugins for clippium toolkit |
+##### plugin
+
+```ts
+plugin: Plugins;
+```
+
+Set plugins for clippium toolkit
 
 ***
 
-### Plugin\<To, From, Docs\>
+### Plugin
 
 ```ts
-type Plugin<To, From, Docs>: {
-  convert: {
-     fromData: {
-        examples: ClippiumData["examples"];
-        flags: From;
+type Plugin<To extends ClippiumData["flags"], From extends ClippiumData["flags"], Docs extends ClippiumData["flags"]> = Prettify<PluginCmdSharedOpts & {
+  convert?: {
+     fromData?: Prettify<PluginCmdSharedOpts & {
+        flags?: From;
         fn: (utils: PluginUtils<From> & {
            input: ClippiumData;
-          }) => Promise<string>;
-       };
-     toData: {
-        examples: ClippiumData["examples"];
-        flags: To;
+        }) => Promise<string>;
+     }>;
+     toData?: Prettify<PluginCmdSharedOpts & {
+        flags?: To;
         fn: (utils: PluginUtils<To> & {
            input: string;
-          }) => Promise<ClippiumData>;
-       };
-    };
-  desc: string;
-  docs: {
-     examples: ClippiumData["examples"];
-     flags: Docs;
+        }) => Promise<ClippiumData>;
+     }>;
+  };
+  desc?: string;
+  docs?: Prettify<PluginCmdSharedOpts & {
+     flags?: Docs;
      fn: (utils: PluginUtils<Docs> & {
         input: ClippiumData;
-       }) => Promise<string>;
-    };
-};
+     }) => Promise<string>;
+  }>;
+}>;
 ```
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `To` *extends* `ClippiumData`\[`"flags"`\] |
-| `From` *extends* `ClippiumData`\[`"flags"`\] |
-| `Docs` *extends* `ClippiumData`\[`"flags"`\] |
-
-#### Type declaration
-
-| Name | Type | Description |
-| ------ | ------ | ------ |
-| `convert`? | \{ `fromData`: \{ `examples`: `ClippiumData`\[`"examples"`\]; `flags`: `From`; `fn`: (`utils`: `PluginUtils`\<`From`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \}; `toData`: \{ `examples`: `ClippiumData`\[`"examples"`\]; `flags`: `To`; `fn`: (`utils`: `PluginUtils`\<`To`\> & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; \}; \} | Convert function for plugin |
-| `convert.fromData`? | \{ `examples`: `ClippiumData`\[`"examples"`\]; `flags`: `From`; `fn`: (`utils`: `PluginUtils`\<`From`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \} | - |
-| `convert.fromData.examples`? | `ClippiumData`\[`"examples"`\] | Add usage examples for the plugin command |
-| `convert.fromData.flags`? | `From` | Add custom flags for use in plugin command |
-| `convert.fromData.fn` | (`utils`: `PluginUtils`\<`From`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\> | - |
-| `convert.toData`? | \{ `examples`: `ClippiumData`\[`"examples"`\]; `flags`: `To`; `fn`: (`utils`: `PluginUtils`\<`To`\> & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\>; \} | - |
-| `convert.toData.examples`? | `ClippiumData`\[`"examples"`\] | Add usage examples for the plugin command |
-| `convert.toData.flags`? | `To` | Add custom flags for use in plugin command |
-| `convert.toData.fn` | (`utils`: `PluginUtils`\<`To`\> & \{ `input`: `string`; \}) => `Promise`\<`ClippiumData`\> | - |
-| `desc`? | `string` | Plugin description |
-| `docs`? | \{ `examples`: `ClippiumData`\[`"examples"`\]; `flags`: `Docs`; `fn`: (`utils`: `PluginUtils`\<`Docs`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\>; \} | Docs function for plugin |
-| `docs.examples`? | `ClippiumData`\[`"examples"`\] | Add usage examples for the plugin command |
-| `docs.flags`? | `Docs` | Add custom flags for use in plugin command |
-| `docs.fn` | (`utils`: `PluginUtils`\<`Docs`\> & \{ `input`: `ClippiumData`; \}) => `Promise`\<`string`\> | - |
+| <a id="type-parameter-to"></a> `To` *extends* `ClippiumData`\[`"flags"`\] |
+| <a id="type-parameter-from"></a> `From` *extends* `ClippiumData`\[`"flags"`\] |
+| <a id="type-parameter-docs"></a> `Docs` *extends* `ClippiumData`\[`"flags"`\] |
 
 ***
 
 ### Plugins
 
 ```ts
-type Plugins: Record<string, AnyPlugin>;
+type Plugins = Record<string, AnyPlugin>;
 ```
 
 ## Variables
@@ -563,139 +1217,158 @@ const cli: Clippium<{
      add: {
         desc: string;
         examples: {
-           desc: 'Add a CLI to "./my-cli.js"';
-           value: '$0 -n my-cli -o ./my-cli.js';
-          }[];
+           desc: string;
+           value: string;
+        }[];
         flags: {
            desc: {
-              desc: 'Set CLI description';
-              type: 'string';
-             };
+              desc: string;
+              type: "string";
+           };
+           export: {
+              desc: string;
+              type: "string";
+           };
+           from: {
+              desc: string;
+              type: "string";
+           };
+           input: {
+              alias: string[];
+              desc: string;
+              type: "string";
+           };
            name: {
               alias: string[];
-              desc: 'Set CLI name';
-              type: 'string';
-             };
+              desc: string;
+              type: "string";
+           };
+           "non-interactive": {
+              desc: string;
+              type: "boolean";
+           };
            output: {
               alias: string[];
-              desc: 'Set CLI output file';
-              type: 'string';
-             };
-           project-version: {
-              desc: 'Set CLI version';
-              type: 'string';
-             };
-          };
-       };
+              desc: string;
+              type: "string";
+           };
+           "project-version": {
+              desc: string;
+              type: "string";
+           };
+           tsconfig: {
+              desc: string;
+              type: "string";
+           };
+           type: {
+              desc: string;
+              type: "string";
+           };
+        };
+     };
      convert: {
-        desc: 'Transform input to and from "clippium data" based on multiple content types';
+        desc: string;
         examples: {
-           desc: 'Convert from OpenAPI to clippium data';
-           value: '$0 openapi to-data -i https://petstore.swagger.io/v2/swagger.json -o ./src/data.js';
-          }[];
-       };
+           desc: string;
+           value: string;
+        }[];
+     };
      docs: {
-        desc: 'Generate documentation from clippium data';
-       };
+        desc: string;
+     };
      init: {
         desc: string;
         examples: {
-           desc: 'Prompt to create a new clippium CLI project named "my-cli"';
-           value: '$0 --name my-cli';
-          }[];
+           desc: string;
+           value: string;
+        }[];
         flags: {
+           desc: {
+              desc: string;
+              type: "string";
+           };
+           export: {
+              desc: string;
+              type: "string";
+           };
+           from: {
+              desc: string;
+              type: "string";
+           };
+           input: {
+              alias: string[];
+              desc: string;
+              type: "string";
+           };
            installer: {
-              choices: (
-                 | "none"
-                 | "deno"
-                 | "bun"
-                 | "npm"
-                 | "pnpm"
-                 | "yarn")[];
-              desc: 'Manager for installing dependencies';
-              type: 'choices';
-             };
+              choices: ("none" | "deno" | "bun" | "npm" | "pnpm" | "yarn")[];
+              desc: string;
+              type: "choices";
+           };
            name: {
               alias: string[];
-              desc: 'Project name';
-              type: 'string';
-             };
+              desc: string;
+              type: "string";
+           };
+           "non-interactive": {
+              desc: string;
+              type: "boolean";
+           };
            openEditor: {
               choices: ("none" | "code" | "subl" | "webstorm")[];
-              desc: 'Open editor';
-              type: 'choices';
-             };
+              desc: string;
+              type: "choices";
+           };
            output: {
               alias: string[];
-              desc: 'Output directory';
-              type: 'string';
-             };
+              desc: string;
+              type: "string";
+           };
            template: {
               choices: ("js" | "ts")[];
-              desc: 'Input directory';
-              type: 'choices';
-             };
-          };
-       };
-    };
-  flags: any;
+              desc: string;
+              type: "choices";
+           };
+           tsconfig: {
+              desc: string;
+              type: "string";
+           };
+           type: {
+              desc: string;
+              type: "string";
+           };
+        };
+     };
+  };
+  flags: {
+     config: {
+        alias: string[];
+        desc: string;
+        group: string;
+        type: "string";
+     };
+     help?: {
+        alias: string[];
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+     version?: {
+        alias: string[];
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+  };
   name: string;
   version: string;
 }>;
 ```
 
-#### Type declaration
+***
 
-| Name | Type | Default value |
-| ------ | ------ | ------ |
-| `commands` | \{ `add`: \{ `desc`: `string`; `examples`: \{ `desc`: `'Add a CLI to "./my-cli.js"'`; `value`: `'$0 -n my-cli -o ./my-cli.js'`; \}[]; `flags`: \{ `desc`: \{ `desc`: `'Set CLI description'`; `type`: `'string'`; \}; `name`: \{ `alias`: `string`[]; `desc`: `'Set CLI name'`; `type`: `'string'`; \}; `output`: \{ `alias`: `string`[]; `desc`: `'Set CLI output file'`; `type`: `'string'`; \}; `project-version`: \{ `desc`: `'Set CLI version'`; `type`: `'string'`; \}; \}; \}; `convert`: \{ `desc`: `'Transform input to and from "clippium data" based on multiple content types'`; `examples`: \{ `desc`: `'Convert from OpenAPI to clippium data'`; `value`: `'$0 openapi to-data -i https://petstore.swagger.io/v2/swagger.json -o ./src/data.js'`; \}[]; \}; `docs`: \{ `desc`: `'Generate documentation from clippium data'`; \}; `init`: \{ `desc`: `string`; `examples`: \{ `desc`: `'Prompt to create a new clippium CLI project named "my-cli"'`; `value`: `'$0 --name my-cli'`; \}[]; `flags`: \{ `installer`: \{ `choices`: ( \| `"none"` \| `"deno"` \| `"bun"` \| `"npm"` \| `"pnpm"` \| `"yarn"`)[]; `desc`: `'Manager for installing dependencies'`; `type`: `'choices'`; \}; `name`: \{ `alias`: `string`[]; `desc`: `'Project name'`; `type`: `'string'`; \}; `openEditor`: \{ `choices`: (`"none"` \| `"code"` \| `"subl"` \| `"webstorm"`)[]; `desc`: `'Open editor'`; `type`: `'choices'`; \}; `output`: \{ `alias`: `string`[]; `desc`: `'Output directory'`; `type`: `'string'`; \}; `template`: \{ `choices`: (`"js"` \| `"ts"`)[]; `desc`: `'Input directory'`; `type`: `'choices'`; \}; \}; \}; \} | - |
-| `commands.add` | \{ `desc`: `string`; `examples`: \{ `desc`: `'Add a CLI to "./my-cli.js"'`; `value`: `'$0 -n my-cli -o ./my-cli.js'`; \}[]; `flags`: \{ `desc`: \{ `desc`: `'Set CLI description'`; `type`: `'string'`; \}; `name`: \{ `alias`: `string`[]; `desc`: `'Set CLI name'`; `type`: `'string'`; \}; `output`: \{ `alias`: `string`[]; `desc`: `'Set CLI output file'`; `type`: `'string'`; \}; `project-version`: \{ `desc`: `'Set CLI version'`; `type`: `'string'`; \}; \}; \} | - |
-| `commands.add.desc` | `string` | - |
-| `commands.add.examples` | \{ `desc`: `'Add a CLI to "./my-cli.js"'`; `value`: `'$0 -n my-cli -o ./my-cli.js'`; \}[] | - |
-| `commands.add.flags` | \{ `desc`: \{ `desc`: `'Set CLI description'`; `type`: `'string'`; \}; `name`: \{ `alias`: `string`[]; `desc`: `'Set CLI name'`; `type`: `'string'`; \}; `output`: \{ `alias`: `string`[]; `desc`: `'Set CLI output file'`; `type`: `'string'`; \}; `project-version`: \{ `desc`: `'Set CLI version'`; `type`: `'string'`; \}; \} | - |
-| `commands.add.flags.desc` | \{ `desc`: `'Set CLI description'`; `type`: `'string'`; \} | - |
-| `commands.add.flags.desc.desc` | `string` | 'Set CLI description' |
-| `commands.add.flags.desc.type` | `"string"` | 'string' |
-| `commands.add.flags.name` | \{ `alias`: `string`[]; `desc`: `'Set CLI name'`; `type`: `'string'`; \} | - |
-| `commands.add.flags.name.alias` | `string`[] | - |
-| `commands.add.flags.name.desc` | `string` | 'Set CLI name' |
-| `commands.add.flags.name.type` | `"string"` | 'string' |
-| `commands.add.flags.output` | \{ `alias`: `string`[]; `desc`: `'Set CLI output file'`; `type`: `'string'`; \} | - |
-| `commands.add.flags.output.alias` | `string`[] | - |
-| `commands.add.flags.output.desc` | `string` | 'Set CLI output file' |
-| `commands.add.flags.output.type` | `"string"` | 'string' |
-| `commands.add.flags.project-version` | \{ `desc`: `'Set CLI version'`; `type`: `'string'`; \} | - |
-| `commands.add.flags.project-version.desc` | `string` | 'Set CLI version' |
-| `commands.add.flags.project-version.type` | `"string"` | 'string' |
-| `commands.convert` | \{ `desc`: `'Transform input to and from "clippium data" based on multiple content types'`; `examples`: \{ `desc`: `'Convert from OpenAPI to clippium data'`; `value`: `'$0 openapi to-data -i https://petstore.swagger.io/v2/swagger.json -o ./src/data.js'`; \}[]; \} | - |
-| `commands.convert.desc` | `string` | 'Transform input to and from "clippium data" based on multiple content types' |
-| `commands.convert.examples` | \{ `desc`: `'Convert from OpenAPI to clippium data'`; `value`: `'$0 openapi to-data -i https://petstore.swagger.io/v2/swagger.json -o ./src/data.js'`; \}[] | - |
-| `commands.docs` | \{ `desc`: `'Generate documentation from clippium data'`; \} | - |
-| `commands.docs.desc` | `string` | 'Generate documentation from clippium data' |
-| `commands.init` | \{ `desc`: `string`; `examples`: \{ `desc`: `'Prompt to create a new clippium CLI project named "my-cli"'`; `value`: `'$0 --name my-cli'`; \}[]; `flags`: \{ `installer`: \{ `choices`: ( \| `"none"` \| `"deno"` \| `"bun"` \| `"npm"` \| `"pnpm"` \| `"yarn"`)[]; `desc`: `'Manager for installing dependencies'`; `type`: `'choices'`; \}; `name`: \{ `alias`: `string`[]; `desc`: `'Project name'`; `type`: `'string'`; \}; `openEditor`: \{ `choices`: (`"none"` \| `"code"` \| `"subl"` \| `"webstorm"`)[]; `desc`: `'Open editor'`; `type`: `'choices'`; \}; `output`: \{ `alias`: `string`[]; `desc`: `'Output directory'`; `type`: `'string'`; \}; `template`: \{ `choices`: (`"js"` \| `"ts"`)[]; `desc`: `'Input directory'`; `type`: `'choices'`; \}; \}; \} | - |
-| `commands.init.desc` | `string` | - |
-| `commands.init.examples` | \{ `desc`: `'Prompt to create a new clippium CLI project named "my-cli"'`; `value`: `'$0 --name my-cli'`; \}[] | - |
-| `commands.init.flags` | \{ `installer`: \{ `choices`: ( \| `"none"` \| `"deno"` \| `"bun"` \| `"npm"` \| `"pnpm"` \| `"yarn"`)[]; `desc`: `'Manager for installing dependencies'`; `type`: `'choices'`; \}; `name`: \{ `alias`: `string`[]; `desc`: `'Project name'`; `type`: `'string'`; \}; `openEditor`: \{ `choices`: (`"none"` \| `"code"` \| `"subl"` \| `"webstorm"`)[]; `desc`: `'Open editor'`; `type`: `'choices'`; \}; `output`: \{ `alias`: `string`[]; `desc`: `'Output directory'`; `type`: `'string'`; \}; `template`: \{ `choices`: (`"js"` \| `"ts"`)[]; `desc`: `'Input directory'`; `type`: `'choices'`; \}; \} | - |
-| `commands.init.flags.installer` | \{ `choices`: ( \| `"none"` \| `"deno"` \| `"bun"` \| `"npm"` \| `"pnpm"` \| `"yarn"`)[]; `desc`: `'Manager for installing dependencies'`; `type`: `'choices'`; \} | - |
-| `commands.init.flags.installer.choices` | ( \| `"none"` \| `"deno"` \| `"bun"` \| `"npm"` \| `"pnpm"` \| `"yarn"`)[] | - |
-| `commands.init.flags.installer.desc` | `string` | 'Manager for installing dependencies' |
-| `commands.init.flags.installer.type` | `"choices"` | 'choices' |
-| `commands.init.flags.name` | \{ `alias`: `string`[]; `desc`: `'Project name'`; `type`: `'string'`; \} | - |
-| `commands.init.flags.name.alias` | `string`[] | - |
-| `commands.init.flags.name.desc` | `string` | 'Project name' |
-| `commands.init.flags.name.type` | `"string"` | 'string' |
-| `commands.init.flags.openEditor` | \{ `choices`: (`"none"` \| `"code"` \| `"subl"` \| `"webstorm"`)[]; `desc`: `'Open editor'`; `type`: `'choices'`; \} | - |
-| `commands.init.flags.openEditor.choices` | (`"none"` \| `"code"` \| `"subl"` \| `"webstorm"`)[] | - |
-| `commands.init.flags.openEditor.desc` | `string` | 'Open editor' |
-| `commands.init.flags.openEditor.type` | `"choices"` | 'choices' |
-| `commands.init.flags.output` | \{ `alias`: `string`[]; `desc`: `'Output directory'`; `type`: `'string'`; \} | - |
-| `commands.init.flags.output.alias` | `string`[] | - |
-| `commands.init.flags.output.desc` | `string` | 'Output directory' |
-| `commands.init.flags.output.type` | `"string"` | 'string' |
-| `commands.init.flags.template` | \{ `choices`: (`"js"` \| `"ts"`)[]; `desc`: `'Input directory'`; `type`: `'choices'`; \} | - |
-| `commands.init.flags.template.choices` | (`"js"` \| `"ts"`)[] | - |
-| `commands.init.flags.template.desc` | `string` | 'Input directory' |
-| `commands.init.flags.template.type` | `"choices"` | 'choices' |
-| `flags` | `any` | - |
-| `name` | `string` | - |
-| `version` | `string` | - |
+### JSONSchemaGneneric
+
+```ts
+const JSONSchemaGneneric: typeof JSONSchemaGeneric = JSONSchemaGeneric;
+```

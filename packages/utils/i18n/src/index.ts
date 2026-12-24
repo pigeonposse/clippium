@@ -9,14 +9,13 @@ import i18next from 'i18next'
 import { I18nextCLILanguageDetector } from './detector'
 
 import type { I18nOpts } from './types'
+import type { InitOptions, i18n as I18nInstance } from 'i18next'
 
 /**
  * Export types that can be used from outside.
  *
  */
-export {
-	I18nOpts,
-}
+export type { I18nOpts }
 
 /**
  * Initializes the i18n library with the provided options and returns an i18n object with helper methods.
@@ -48,51 +47,45 @@ export {
  *
  * console.log(I18N.getCurrentLang()) // returns 'es'
  */
-export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
-
+export async function i18n<Opts extends I18nOpts>(opts: Opts) {
 	type GetLang<L> = L extends Record<infer U extends string, L[keyof L]> ? `${U}` : string
 	type Lang = GetLang<Opts['locales']>
 
-	type GetTParams<L> = L extends Record<infer U extends string, infer V>
-		? V extends Record<infer W extends string, infer X>
-			? X extends Record<infer I extends string, unknown> ? `${U}:${W}:${I}` : `${U}:${W}`
+	type GetTParams<L> =
+		L extends Record<infer U extends string, infer V>
+			? V extends Record<infer W extends string, infer X>
+				? X extends Record<infer I extends string, unknown>
+					? `${U}:${W}:${I}`
+					: `${U}:${W}`
+				: string
 			: string
-		: string
 	type TParam = GetTParams<Opts['locales'][keyof Opts['locales']]>
 
-	// type GetDefault<L> = L extends string ? L : Opts['locales'][1]
-	// type DefaultLang = GetDefault<Opts['defaultLocale']>
-
-	const lang    = opts.defaultLocale || Object.keys( opts.locales )[0]
-	const options = {
-		// ns            : 'translations',
-		// defaultNS     : 'translations',
-		initImmediate : false, // setting initImediate to false, will load the resources synchronously
-		resources     : opts.locales,
-		fallbackLng   : lang,
-		cleanCode     : true,
+	const instance: I18nInstance = i18next.createInstance()
+	const lang = opts.defaultLocale || Object.keys(opts.locales)[0]
+	const options: InitOptions = {
+		initAsync: false,
+		resources: opts.locales as InitOptions['resources'],
+		fallbackLng: lang,
 	}
 
-	if ( !opts.defaultLocale )
-		// @ts-ignore
-		await i18next.use( I18nextCLILanguageDetector ).init( options )
+	if (!opts.defaultLocale) await instance.use(I18nextCLILanguageDetector).init(options)
 	else
-		// @ts-ignore
-		await i18next.init( {
+		await instance.init({
 			...options,
-			lng : opts.defaultLocale,
-		} )
+			lng: opts.defaultLocale,
+		})
 
-	const langs          = Object.keys( opts.locales ) as Lang[]
+	const translate = instance.t.bind(instance) as unknown as (key: string, tOpts?: Record<string, unknown>) => string
+	const langs = Object.keys(opts.locales) as Lang[]
 	const getCurrentLang = (): Lang => {
-
-		const curr = i18next.language as Lang
-
-		if ( langs.includes( curr ) ) return curr
-		const matchedLang = langs.find( lang => curr.startsWith( lang ) )
-		if ( matchedLang ) return matchedLang
+		const curr = instance.language as Lang | undefined
+		if (curr && langs.includes(curr)) return curr
+		if (curr) {
+			const matchedLang = langs.find(lang => curr.startsWith(lang))
+			if (matchedLang) return matchedLang
+		}
 		return langs[0]
-
 	}
 
 	return {
@@ -107,7 +100,7 @@ export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
 		 * const locales = await getCurrentLocales();
 		 * console.log(locales)
 		 */
-		getCurrentLocales : async () => opts.locales[getCurrentLang()],
+		getCurrentLocales: async () => opts.locales[getCurrentLang()],
 		/**
 		 * Retrieves the object with the current language translations.
 		 *
@@ -120,7 +113,7 @@ export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
 		 * const locales = await getLocales();
 		 * console.log(locales)
 		 */
-		getLocales        : async ( lang?: Lang ) => lang ? opts.locales[lang] : opts.locales,
+		getLocales: async (lang?: Lang) => (lang ? opts.locales[lang] : opts.locales),
 		/**
 		 * Retrieves the ID of the current locale.
 		 *
@@ -132,7 +125,7 @@ export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
 		 * const currentLang = getCurrentLang();
 		 * console.log(currentLang) // Returns for example: 'es'
 		 */
-		getCurrentLang    : (): Lang => getCurrentLang(),
+		getCurrentLang: (): Lang => getCurrentLang(),
 		/**
 		 * Retrieves an array of available locales.
 		 *
@@ -144,7 +137,7 @@ export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
 		 * const appLocales = getLangs()
 		 * console.log(appLocales) // Returns for example: ['en', 'es', 'de']
 		 */
-		getLangs          : (): Lang[] => langs,
+		getLangs: (): Lang[] => langs,
 		/**
 		 * Translates a given string key to the current locale.
 		 *
@@ -157,8 +150,7 @@ export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
 		 * })
 		 * console.log( t('general:greet') )
 		 */
-		// @ts-ignore
-		t                 : ( value: TParam, opts?: Parameters<typeof i18next.t>[1] ): string => i18next.t( value, opts ) as string,
+		t: (value: TParam, tOpts?: Record<string, unknown>): string => translate(value, tOpts),
 		/**
 		 * Change language.
 		 *
@@ -169,22 +161,14 @@ export async function i18n<Opts extends I18nOpts>( opts: Opts ) {
 		 * // change lang to spanish
 		 * const isChanged = changeLang('es')
 		 */
-		changeLang        : async ( lang: Lang ) => {
-
+		changeLang: async (lang: Lang) => {
+			if (!langs.includes(lang)) return false
 			try {
-
-				await i18next.changeLanguage( lang )
+				await instance.changeLanguage(lang)
 				return true
-
-			}
-			catch ( _e ) {
-
+			} catch {
 				return false
-
 			}
-
 		},
-
 	}
-
 }

@@ -29,6 +29,7 @@
 		"url": "https://github.com/angelespejo"
 	},
 	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -45,25 +46,27 @@
 	],
 	"scripts": {
 		"build": "unbuild",
-		"dev": "pnpx tsx src/bin.ts"
+		"dev": "pnpx tsx src/bin.ts",
+		"test": "vitest run src --passWithNoTests"
 	},
 	"dependencies": {
-		"@apidevtools/json-schema-ref-parser": "15.3.5",
-		"@cfworker/json-schema": "4.1.1",
+		"@apidevtools/json-schema-ref-parser": "~16.1.8",
+		"@cfworker/json-schema": "~4.1.9",
 		"@clippium/color": "workspace:*",
 		"@clippium/preset-colored": "workspace:*",
 		"@clippium/preset-default": "workspace:*",
 		"@clippium/schema": "workspace:*",
-		"@readme/openapi-parser": "6.1.1",
-		"@structium/toml": "0.0.7",
-		"@structium/yaml": "0.0.7",
-		"acorn": "8.18.0",
-		"acorn-walk": "8.3.5",
+		"@readme/openapi-parser": "~12.0.3",
+		"@structium/toml": "~0.0.7",
+		"@structium/yaml": "~0.0.7",
+		"acorn": "~8.19.2",
+		"acorn-walk": "~8.3.5",
 		"clippium": "workspace:*",
-		"comment-parser": "1.4.7",
+		"comment-parser": "~1.4.11",
 		"creatium": "~0.2.6",
-		"generate-schema": "2.6.0",
-		"ts-morph": "28.0.0"
+		"generate-schema": "~2.6.0",
+		"ts-morph": "~29.1.0",
+		"typescript": "~6.0.3"
 	},
 	"devDependencies": {
 		"@clippium/_config": "workspace:*",
@@ -72,5 +75,8 @@
 	"publishConfig": {
 		"access": "public",
 		"registry": "https://registry.npmjs.org/"
+	},
+	"engines": {
+		"node": ">=22.13.0"
 	}
 }

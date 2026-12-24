@@ -1,7 +1,6 @@
-import {
-	Clippium,
-	ClippiumData,
-} from 'clippium'
+import { Clippium } from 'clippium'
+
+import type { ClippiumData } from 'clippium'
 
 type Config = {
 	/**
@@ -9,13 +8,13 @@ type Config = {
 	 *
 	 * @default true
 	 */
-	help?    : boolean
+	help?: boolean
 	/**
 	 * If true, will add version flag
 	 *
 	 * @default true
 	 */
-	version? : boolean
+	version?: boolean
 	/**
 	 * A group name for flags
 	 * - `true` will use the default group name `Global flags`
@@ -23,7 +22,7 @@ type Config = {
 	 * @default false
 	 * @example 'General flags'
 	 */
-	grouped? : boolean | string
+	grouped?: boolean | string
 }
 
 /**
@@ -32,28 +31,33 @@ type Config = {
  * @param   {Config}       [config] - The config options
  * @returns {ClippiumData}          - The created clippium config
  */
-export const getData =  ( config: Config = {} ) => {
-
+export const getData = (config: Config = {}) => {
+	const { help = true, version = true } = config
 	const group = typeof config.grouped === 'string' ? config.grouped : config.grouped ? 'Global flags:' : undefined
-	return { flags : {
-		...( config.help
-			? { help : {
-				desc  : 'Show help',
-				type  : 'boolean',
-				alias : [ 'h' ],
-				group,
-			} }
-			: {} ),
-		...( config.version
-			? { version : {
-				desc  : 'Show version',
-				type  : 'boolean',
-				alias : [ 'v' ],
-				group,
-			} }
-			: {} ),
-	} } satisfies ClippiumData
-
+	return {
+		flags: {
+			...(help
+				? {
+						help: {
+							desc: 'Show help',
+							type: 'boolean',
+							alias: ['h'],
+							group,
+						},
+					}
+				: {}),
+			...(version
+				? {
+						version: {
+							desc: 'Show version',
+							type: 'boolean',
+							alias: ['v'],
+							group,
+						},
+					}
+				: {}),
+		},
+	} satisfies ClippiumData
 }
 
 /**
@@ -74,26 +78,25 @@ export const getData =  ( config: Config = {} ) => {
  *
  * export default cli
  */
-const preset = ( config: Config = {} ) => {
+const preset = (config: Config = {}) => {
+	const { version = true, help = true } = config
 
-	const {
-		version = true, help = true,
-	} = config
-
-	const cli = new Clippium( getData( {
-		version,
-		help,
-		...config,
-	} ) )
-	cli.fn    = data => {
-
-		if ( help && data.flags.help ) console.log( data.utils.getHelp() )
-		else if ( version && data.flags.version ) console.log( data.utils.getVersion() )
-
+	const cli = new Clippium(
+		getData({
+			version,
+			help,
+			...config,
+		}),
+	)
+	cli.fn = data => {
+		if (help && data.flags.help) console.log(data.utils.getHelp())
+		else if (version && data.flags.version) {
+			const currentVersion = data.utils.getVersion()
+			if (currentVersion !== undefined) console.log(currentVersion)
+		}
 	}
 
 	return cli
-
 }
 
 export default preset

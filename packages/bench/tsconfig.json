@@ -1,6 +1,5 @@
 {
 	"extends": "./node_modules/@clippium/_config/tsconfig.json",
-	"include": [
-		"../../.dovenv/index.js"
-	]
+	"compilerOptions": { "rootDir": ".." },
+	"include": ["src/**/*"]
 }

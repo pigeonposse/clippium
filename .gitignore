@@ -65,7 +65,12 @@ packages/**/build
 **/__temp__/*
 **/__cache__/*
 
+# tests
+/coverage
+**/coverage
+**/.vitest
+
 # docs/guide
-# docs/dev-dist
+docs/dev-dist/*
 # docs/index.md
 # docs/contributors.md

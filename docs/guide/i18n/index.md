@@ -1,6 +1,6 @@
 # @clippium/i18n
 
-Internalization with zero configuration. Created for clippium and designed for CLI and backend tools
+Internationalization with zero configuration. Created for clippium and designed for CLI and backend tools
 
 ::: code-group
 

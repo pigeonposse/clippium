@@ -1,4 +1,3 @@
-
 const input = './src/index.ts'
 
 /**
@@ -7,28 +6,26 @@ const input = './src/index.ts'
  * @type {import('./data').ConfigFileData}
  */
 export default {
-
-	commands : {
-
-		build : {
-			positionals : {
+	commands: {
+		build: {
+			positionals: {
 				input,
-				output : './dist/',
+				output: './dist/',
 			},
-			flags : {
-				minify : true,
-				bundle : true,
+			flags: {
+				minify: true,
+				bundle: true,
 			},
 		},
 
-		dev : {
-			positionals : { input },
-			flags       : {
-				port  : 3000,
-				watch : true,
+		dev: {
+			positionals: { input },
+			flags: {
+				port: 3000,
+				watch: true,
 			},
 		},
-		nest : { commands: { nest2: { commands: { nest3: { flags: { nestflag: true } } } } } },
+		nest: { commands: { nest2: { commands: { nest3: { flags: { nestflag: true } } } } } },
 	},
-	flags : { verbose: true },
+	flags: { verbose: true },
 }

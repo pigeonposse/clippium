@@ -8,7 +8,6 @@
 
 - [Read more](./core)
 
-
 ## 🔑 Installation
 
 ::: code-group
@@ -42,17 +41,17 @@ deno add clippium
 
 - 📦 **lightweight**: Zero dependencies and a small package
 - 🌍 **Available for:**
-   - 🟢 Node.js
-   - 🦕 Deno
-   - 🍞 Bun
-   - 🌐 Browser
-- ⚙️ **Customizable**: 
-   - Change the help format, version, and error output.
-   - Create style themes for your _CLIs_.
+    - 🟢 Node.js
+    - 🦕 Deno
+    - 🍞 Bun
+    - 🌐 Browser
+- ⚙️ **Customizable**:
+    - Change the help format, version, and error output.
+    - Create style themes for your _CLIs_.
 
 ## 🎨 Presets
 
-- [Colored](https://clippium.pigeonposse.com/guide/preset/colored/): Add color to help output. 
+- [Colored](https://clippium.pigeonposse.com/guide/preset/colored/): Add color to help output.
 - [Default](https://clippium.pigeonposse.com/guide/preset/default): Add standard flags like _--help_ or _--version_.
 - [Config](https://clippium.pigeonposse.com/guide/preset/config/): Add configuration file support.
 
@@ -67,7 +66,7 @@ Create documentation from your Clippium CLI
 
 [Read more](https://clippium.pigeonposse.com/guide/toolkit/)
 
-### Init 
+### Init
 
 Init a Clippium CLI
 
@@ -93,11 +92,11 @@ Convert json schemas, openapi schemas, js functions, typescript types etc to a C
 ```js
 import { Clippium } from 'clippium'
 
-const cli = new Clippium( data )
+const cli = new Clippium(data)
 cli.fn = async data => {
-  // do something
+	// do something
 }
-await cli.run( process.argv.slice( 2 ) )
+await cli.run(process.argv.slice(2))
 ```
 
 ### Use with functions
@@ -109,19 +108,18 @@ import { hideBin, defineData, parse } from 'clippium'
 const data = defineData({ ... })
 const argv = hideBin( process.argv )
 
-const { 
-	flags, 
-	positionals, 
-	commands 
+const {
+	flags,
+	positionals,
+	commands
 } = parse( {argv, data} )
 
 // do something
 ```
 
-
 ## 💡 Examples
 
-```js 
+```js
 import { Clippium, hideBin, defineData } from 'clippium'
 
 const data = defineData({
@@ -151,23 +149,20 @@ const data = defineData({
 					type: 'boolean',
 				},
 			},
-		}
-	}
+		},
+	},
 })
 
-const argv = hideBin( process.argv )
-const cli = new Clippium( data )
+const argv = hideBin(process.argv)
+const cli = new Clippium(data)
 
 const { flags, commands } = cli.parse(argv)
 
-if ( flags.help ) console.log( cli.getHelp(argv) )
-else if ( commands.dev ) {
-
-	console.log( `Running development server on port ${flags.port || 3000}` )
-	if ( flags.watch ) console.log( 'Watching for changes...' )
+if (flags.help) console.log(cli.getHelp(argv))
+else if (commands.dev) {
+	console.log(`Running development server on port ${flags.port || 3000}`)
+	if (flags.watch) console.log('Watching for changes...')
 
 	// run development server here
-
 }
-
 ```

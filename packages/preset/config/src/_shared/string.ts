@@ -1,37 +1,30 @@
-export const getStringType = ( value: string ): 'text' | 'url' | 'path' => {
-
-	if ( isUrl( value ) ) return 'url'
-	if ( isPath( value ) ) return 'path'
+export const getStringType = (value: string): 'text' | 'url' | 'path' => {
+	if (isUrl(value)) return 'url'
+	if (isPath(value)) return 'path'
 	return 'text'
-
 }
 
-const isUrl = ( value: string ): boolean => {
-
+const isUrl = (value: string): boolean => {
 	try {
-
-		new URL( value )
+		new URL(value)
 		return true
-
-	}
-	catch {
-
+	} catch {
 		return false
-
 	}
-
 }
 
-export const isPath = ( str: string ): boolean => {
+export const isPath = (str: string): boolean => {
+	if (typeof str !== 'string' || str.trim() === '') return false
 
-	const pathPattern = /^(\.\/|\.\.\/|\/|[A-Za-z]:[\\/])/
+	if (/\s(?!\\)/.test(str) && !/\\\s/.test(str)) return false
 
-	if ( !pathPattern.test( str ) ) return false
+	// Absolute paths, explicit relative paths and home paths
+	if (/^(\.\/|\.\.\/|\/|[A-Za-z]:[\\/]|~[\\/])/.test(str)) return true
 
-	if ( /\s(?!\\)/.test( str ) && !/\\\s/.test( str ) ) return false
+	// Relative paths with a separator (ex: "src/config.json")
+	if (/[\\/]/.test(str)) return true
 
-	return true
-
+	return false
 }
 
 // export const isPath = async ( str: string ) => {

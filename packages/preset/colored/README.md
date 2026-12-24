@@ -12,7 +12,7 @@
 [![License](https://img.shields.io/github/license/pigeonposse/clippium?style=for-the-badge&color=green&logoColor=white)](/LICENSE)
 [![Version](https://img.shields.io/npm/v/clippium?style=for-the-badge&color=blue&label=Version)](https://www.npmjs.com/package/clippium)
 [![NPM package minimized gzipped size](https://img.shields.io/bundlejs/size/@clippium/preset-colored?style=for-the-badge&color=orange&label=Minimized+size&logoColor=white)](https://www.npmjs.com/package/@clippium/preset-colored)
-[![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/@clippium/preset-colored/1.0.0?style=for-the-badge&color=orange&logoColor=white)](https://www.npmjs.com/package/@clippium/preset-colored)
+[![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/@clippium/preset-colored/1.0.5?style=for-the-badge&color=orange&logoColor=white)](https://www.npmjs.com/package/@clippium/preset-colored)
 
 Add color support to Clippium output
 
@@ -45,8 +45,8 @@ deno add @clippium/preset-colored
 ## ➕ More
 
 - 🌞 [Core](https://clippium.pigeonposse.com/guide/core)
-- 📝 [Schema](https://clippium.pigeonposse.com/guide/schema)
 - 🧰 [Toolkit](https://clippium.pigeonposse.com/guide/toolkit)
+- 📝 [Schema](https://clippium.pigeonposse.com/guide/schema)
 - 🎨 [Color](https://clippium.pigeonposse.com/guide/color)
 - 🌐 [I18n](https://clippium.pigeonposse.com/guide/i18n)
 - 📦 [Updater](https://clippium.pigeonposse.com/guide/updater)

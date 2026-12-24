@@ -7,20 +7,20 @@
 ```ts
 function default(config?: Config): Clippium<{
   flags: {
-     help: {
+     help?: {
         alias: string[];
-        desc: 'Show help';
-        group: undefined | string;
-        type: 'boolean';
-       };
-     version: {
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+     version?: {
         alias: string[];
-        desc: 'Show version';
-        group: undefined | string;
-        type: 'boolean';
-       };
-    };
-}>
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+  };
+}>;
 ```
 
 A preset to add help and version flags to a clippium app
@@ -29,42 +29,28 @@ A preset to add help and version flags to a clippium app
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `config`? | `Config` | The config options |
+| `config?` | `Config` | The config options |
 
 #### Returns
 
 `Clippium`\<\{
   `flags`: \{
-     `help`: \{
+     `help?`: \{
         `alias`: `string`[];
-        `desc`: `'Show help'`;
-        `group`: `undefined` \| `string`;
-        `type`: `'boolean'`;
-       \};
-     `version`: \{
+        `desc`: `string`;
+        `group`: `string` \| `undefined`;
+        `type`: `"boolean"`;
+     \};
+     `version?`: \{
         `alias`: `string`[];
-        `desc`: `'Show version'`;
-        `group`: `undefined` \| `string`;
-        `type`: `'boolean'`;
-       \};
-    \};
- \}\>
+        `desc`: `string`;
+        `group`: `string` \| `undefined`;
+        `type`: `"boolean"`;
+     \};
+  \};
+\}\>
 
 - The modified clippium app
-
-| Name | Type | Default value |
-| ------ | ------ | ------ |
-| `flags` | \{ `help`: \{ `alias`: `string`[]; `desc`: `'Show help'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \}; `version`: \{ `alias`: `string`[]; `desc`: `'Show version'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \}; \} | - |
-| `flags.help`? | \{ `alias`: `string`[]; `desc`: `'Show help'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \} | - |
-| `flags.help.alias` | `string`[] | - |
-| `flags.help.desc` | `string` | 'Show help' |
-| `flags.help.group` | `undefined` \| `string` | - |
-| `flags.help.type` | `"boolean"` | 'boolean' |
-| `flags.version`? | \{ `alias`: `string`[]; `desc`: `'Show version'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \} | - |
-| `flags.version.alias` | `string`[] | - |
-| `flags.version.desc` | `string` | 'Show version' |
-| `flags.version.group` | `undefined` \| `string` | - |
-| `flags.version.type` | `"boolean"` | 'boolean' |
 
 #### Example
 
@@ -89,20 +75,20 @@ export default cli
 ```ts
 function getData(config?: Config): {
   flags: {
-     help: {
+     help?: {
         alias: string[];
-        desc: 'Show help';
-        group: undefined | string;
-        type: 'boolean';
-       };
-     version: {
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+     version?: {
         alias: string[];
-        desc: 'Show version';
-        group: undefined | string;
-        type: 'boolean';
-       };
-    };
-}
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+  };
+};
 ```
 
 Get a clippium Data with help and version flags
@@ -111,26 +97,26 @@ Get a clippium Data with help and version flags
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `config`? | `Config` | The config options |
+| `config?` | `Config` | The config options |
 
 #### Returns
 
 ```ts
 {
   flags: {
-     help: {
+     help?: {
         alias: string[];
-        desc: 'Show help';
-        group: undefined | string;
-        type: 'boolean';
-       };
-     version: {
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+     version?: {
         alias: string[];
-        desc: 'Show version';
-        group: undefined | string;
-        type: 'boolean';
-       };
-    };
+        desc: string;
+        group: string | undefined;
+        type: "boolean";
+     };
+  };
 }
 ```
 
@@ -138,14 +124,14 @@ Get a clippium Data with help and version flags
 
 | Name | Type | Default value |
 | ------ | ------ | ------ |
-| `flags` | \{ `help`: \{ `alias`: `string`[]; `desc`: `'Show help'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \}; `version`: \{ `alias`: `string`[]; `desc`: `'Show version'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \}; \} | - |
-| `flags.help`? | \{ `alias`: `string`[]; `desc`: `'Show help'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \} | - |
+| `flags` | \{ `help?`: \{ `alias`: `string`[]; `desc`: `string`; `group`: `string` \| `undefined`; `type`: `"boolean"`; \}; `version?`: \{ `alias`: `string`[]; `desc`: `string`; `group`: `string` \| `undefined`; `type`: `"boolean"`; \}; \} | - |
+| `flags.help?` | \{ `alias`: `string`[]; `desc`: `string`; `group`: `string` \| `undefined`; `type`: `"boolean"`; \} | - |
 | `flags.help.alias` | `string`[] | - |
-| `flags.help.desc` | `string` | 'Show help' |
-| `flags.help.group` | `undefined` \| `string` | - |
-| `flags.help.type` | `"boolean"` | 'boolean' |
-| `flags.version`? | \{ `alias`: `string`[]; `desc`: `'Show version'`; `group`: `undefined` \| `string`; `type`: `'boolean'`; \} | - |
+| `flags.help.desc` | `string` | `'Show help'` |
+| `flags.help.group` | `string` \| `undefined` | - |
+| `flags.help.type` | `"boolean"` | `'boolean'` |
+| `flags.version?` | \{ `alias`: `string`[]; `desc`: `string`; `group`: `string` \| `undefined`; `type`: `"boolean"`; \} | - |
 | `flags.version.alias` | `string`[] | - |
-| `flags.version.desc` | `string` | 'Show version' |
-| `flags.version.group` | `undefined` \| `string` | - |
-| `flags.version.type` | `"boolean"` | 'boolean' |
+| `flags.version.desc` | `string` | `'Show version'` |
+| `flags.version.group` | `string` \| `undefined` | - |
+| `flags.version.type` | `"boolean"` | `'boolean'` |

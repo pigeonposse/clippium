@@ -29,17 +29,31 @@
 		"url": "https://github.com/angelespejo"
 	},
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],
+	"main": "./dist/clippium-data.json",
+	"exports": {
+		".": "./dist/clippium-data.json",
+		"./clippium-data.json": "./dist/clippium-data.json",
+		"./package.json": "./package.json"
+	},
 	"scripts": {
-		"build": "pnpx ts-json-schema-generator -p ../core/src/index.ts -t ClippiumData --unstable -o ./dist/clippium-data.json --tsconfig ../_config/tsconfig.json --no-type-check"
+		"build": "pnpx ts-json-schema-generator -p ../core/src/index.ts -t ClippiumData --unstable -o ./dist/clippium-data.json --tsconfig ../_config/tsconfig.json --no-type-check",
+		"test": "vitest run src"
 	},
 	"devDependencies": {
-		"@clippium/_config": "workspace:*"
+		"@clippium/_config": "workspace:*",
+		"@cfworker/json-schema": "~4.1.9",
+		"@types/node": "~26.6.12",
+		"clippium": "workspace:*"
 	},
 	"publishConfig": {
 		"access": "public",
 		"registry": "https://registry.npmjs.org/"
+	},
+	"engines": {
+		"node": ">=22.13.0"
 	}
 }

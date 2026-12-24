@@ -1,6 +1,6 @@
 # CLI documentation
 
-This is a sample server Petstore server.  You can find out more about Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/).  For this sample, you can use the api key `special-key` to test the authorization filters.
+This is a sample server Petstore server. You can find out more about Swagger at [http://swagger.io](http://swagger.io) or on [irc.freenode.net, #swagger](http://swagger.io/irc/). For this sample, you can use the api key `special-key` to test the authorization filters.
 
 ## Commands
 
@@ -133,7 +133,6 @@ Path: /store/order/{orderId}
 
 #### Subcommands (store-order-orderId)
 
-
 #### get
 
 Method: get
@@ -156,7 +155,6 @@ Path: /user/createWithList
 
 #### Subcommands (user-createWithList)
 
-
 #### post
 
 Method: post
@@ -170,7 +168,6 @@ Method: post
 Path: /user/{username}
 
 #### Subcommands (user-username)
-
 
 #### get
 
@@ -203,7 +200,6 @@ Path: /user/login
 
 #### Subcommands (user-login)
 
-
 #### get
 
 Method: get
@@ -219,18 +215,15 @@ Path: /user/logout
 
 #### Subcommands (user-logout)
 
-
 #### get
 
 Method: get
-
 
 ### user-createWithArray
 
 Path: /user/createWithArray
 
 #### Subcommands (user-createWithArray)
-
 
 #### post
 
@@ -245,7 +238,6 @@ Method: post
 Path: /user
 
 #### Subcommands (user)
-
 
 #### post
 

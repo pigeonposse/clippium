@@ -1,0 +1,8 @@
+{
+	"extends": "./packages/_config/tsconfig.json",
+	"compilerOptions": {
+		"lib": ["ES2024"]
+	},
+	"include": ["packages/core/src/**/*.test-d.ts", "vitest.config.ts"],
+	"exclude": ["**/*.example.*", "**/dist/**", "**/node_modules/**"]
+}

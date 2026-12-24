@@ -1,0 +1,76 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Help > renders the help of a subcommand 1`] = `
+"cli build (1.0.0)
+
+Build the project
+
+Usage: cli build <out> [...flags]
+
+Positionals:
+
+  out    Output file
+
+Flags:
+
+  -h, --help      Show help
+  --mode          Execution mode                 [default: "fast"] [choices: fast, slow]
+  --old           Deprecated flag                [deprecated]
+  --old-reason    Deprecated flag with reason    [deprecated: "use --new instead"]
+  -m, --minify    Minify output
+
+extra
+
+  --count         Number of items                (required) [default: 0]
+
+global
+
+  --global        Global flag
+
+Examples:
+
+  cli build build    Build the project
+
+More information:
+
+  See the docs"
+`;
+
+exports[`Help > renders the root help 1`] = `
+"cli (1.0.0)
+
+A test CLI
+
+Usage: cli <command> <file> [...flags]
+
+Positionals:
+
+  file    Input file
+
+Commands:
+
+  build        Build the project
+
+Flags:
+
+  -h, --help      Show help
+  --mode          Execution mode                 [default: "fast"] [choices: fast, slow]
+  --old           Deprecated flag                [deprecated]
+  --old-reason    Deprecated flag with reason    [deprecated: "use --new instead"]
+
+extra
+
+  --count         Number of items                (required) [default: 0]
+
+global
+
+  --global        Global flag
+
+Examples:
+
+  cli --help    Show help
+
+More information:
+
+  More information"
+`;

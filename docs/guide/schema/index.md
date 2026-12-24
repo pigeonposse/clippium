@@ -28,5 +28,4 @@ deno add @clippium/schema
 
 ## ➕ More
 
-- 📖 [API Docs](api.md)
 - 📦 [NPM](https://www.npmjs.com/package/@clippium/schema)

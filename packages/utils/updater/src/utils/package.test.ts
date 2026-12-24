@@ -1,14 +1,7 @@
-import {
-	describe,
-	it,
-} from 'vitest'
+import { describe, it } from 'vitest'
 
-describe( 'Package', () => {
-
-	it( 'Shoud be correct', async () => {
-
-		await import( './package.example' )
-
-	} )
-
-} )
+describe('Package', () => {
+	it('Shoud be correct', async () => {
+		await import('./package.example')
+	})
+})

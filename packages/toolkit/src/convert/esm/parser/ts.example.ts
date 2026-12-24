@@ -1,8 +1,4 @@
-
-import {
-	parseFunctionsTypescript,
-	parseFunctionTypescript,
-} from './ts'
+import { parseFunctionsTypescript, parseFunctionTypescript } from './ts'
 
 const code = `
 /**
@@ -25,6 +21,5 @@ export default () => {}
 
 `
 
-console.dir( await parseFunctionsTypescript( code ), { depth: null } )
-console.dir( await parseFunctionTypescript( code, 'add' ), { depth: null } )
-
+console.dir(await parseFunctionsTypescript(code), { depth: null })
+console.dir(await parseFunctionTypescript(code, 'add'), { depth: null })

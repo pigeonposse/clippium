@@ -1,6 +1,4 @@
 {
 	"extends": "./node_modules/@clippium/_config/tsconfig.json",
-	"exclude": [
-		"./examples/**/*"
-	]
+	"exclude": ["./examples/**/*", "**/*.test.ts", "**/*.test-d.ts", "**/dist/**"]
 }

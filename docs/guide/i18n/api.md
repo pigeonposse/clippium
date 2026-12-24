@@ -5,14 +5,22 @@
 ### i18n()
 
 ```ts
-function i18n<Opts>(opts: Opts): Promise<{
+function i18n<Opts extends I18nOpts>(opts: Opts): Promise<{
   changeLang: (lang: Lang) => Promise<boolean>;
   getCurrentLang: () => Lang;
-  getCurrentLocales: () => Promise<{}>;
+  getCurrentLocales: () => Promise<{
+   [namespace: string]: {
+   [key: string]: string | object;
+   };
+  }>;
   getLangs: () => Lang[];
-  getLocales: (lang?: Lang) => Promise<{}>;
-  t: (value: TParam, opts?: string | TOptionsBase & $Dictionary | TOptionsBase & $Dictionary & {}) => string;
-}>
+  getLocales: (lang?: Lang) => Promise<{
+   [namespace: string]: {
+   [key: string]: string | object;
+   };
+  }>;
+  t: (value: TParam, tOpts?: Record<string, unknown>) => string;
+}>;
 ```
 
 Initializes the i18n library with the provided options and returns an i18n object with helper methods.
@@ -21,7 +29,7 @@ Initializes the i18n library with the provided options and returns an i18n objec
 
 | Type Parameter |
 | ------ |
-| `Opts` *extends* [`I18nOpts`](#i18nopts) |
+| <a id="type-parameter-opts"></a> `Opts` *extends* [`I18nOpts`](#i18nopts) |
 
 #### Parameters
 
@@ -34,22 +42,21 @@ Initializes the i18n library with the provided options and returns an i18n objec
 `Promise`\<\{
   `changeLang`: (`lang`: `Lang`) => `Promise`\<`boolean`\>;
   `getCurrentLang`: () => `Lang`;
-  `getCurrentLocales`: () => `Promise`\<\{\}\>;
+  `getCurrentLocales`: () => `Promise`\<\{
+   \[`namespace`: `string`\]: \{
+   \[`key`: `string`\]: `string` \| `object`;
+   \};
+  \}\>;
   `getLangs`: () => `Lang`[];
-  `getLocales`: (`lang`?: `Lang`) => `Promise`\<\{\}\>;
-  `t`: (`value`: `TParam`, `opts`?: `string` \| `TOptionsBase` & `$Dictionary` \| `TOptionsBase` & `$Dictionary` & \{\}) => `string`;
- \}\>
+  `getLocales`: (`lang?`: `Lang`) => `Promise`\<\{
+   \[`namespace`: `string`\]: \{
+   \[`key`: `string`\]: `string` \| `object`;
+   \};
+  \}\>;
+  `t`: (`value`: `TParam`, `tOpts?`: `Record`\<`string`, `unknown`\>) => `string`;
+\}\>
 
 - An object with helper methods for managing localization.
-
-| Name | Type | Description |
-| ------ | ------ | ------ |
-| `changeLang` | (`lang`: `Lang`) => `Promise`\<`boolean`\> | Change language. **Example** `const { changeLanguage } = yourI18nInstance // change lang to spanish const isChanged = changeLang('es')` |
-| `getCurrentLang` | () => `Lang` | Retrieves the ID of the current locale. **Example** `const { getCurrentLang } = await i18n({ // your config }) const currentLang = getCurrentLang(); console.log(currentLang) // Returns for example: 'es'` |
-| `getCurrentLocales` | () => `Promise`\<\{\}\> | Retrieves the object with the current language translations. **Example** `const { getCurrentLocales } = await i18n({ // your config }) const locales = await getCurrentLocales(); console.log(locales)` |
-| `getLangs` | () => `Lang`[] | Retrieves an array of available locales. **Example** `const { getLangs } = await i18n({ // your config }) const appLocales = getLangs() console.log(appLocales) // Returns for example: ['en', 'es', 'de']` |
-| `getLocales` | (`lang`?: `Lang`) => `Promise`\<\{\}\> | Retrieves the object with the current language translations. **Example** `const { getLocales } = await i18n({ // your config }) const locales = await getLocales(); console.log(locales)` |
-| `t` | (`value`: `TParam`, `opts`?: `string` \| `TOptionsBase` & `$Dictionary` \| `TOptionsBase` & `$Dictionary` & \{\}) => `string` | Translates a given string key to the current locale. **Example** `const { t } = await i18n({ // your config }) console.log( t('general:greet') )` |
 
 #### Example
 
@@ -84,17 +91,62 @@ console.log(I18N.getCurrentLang()) // returns 'es'
 ### I18nOpts
 
 ```ts
-type I18nOpts: {
-  defaultLocale: string;
-  locales: {};
+type I18nOpts = {
+  defaultLocale?: string;
+  locales: {
+   [language: string]: {
+   [namespace: string]: {
+   [key: string]: string | object;
+   };
+   };
+  };
 };
 ```
 
 Options for configuring i18n.
 
-#### Type declaration
+#### Properties
 
-| Name | Type | Description |
-| ------ | ------ | ------ |
-| `defaultLocale`? | `string` | Default language. If not set, gets the system language and takes the locales object's first language as the fallback language. |
-| `locales` | \{\} | Set your translations. **Example** `const locales = { en: { general: { greet: '🇬🇧 Hello pigeon' } }, es: { general: { greet: '🇪🇸 Hola paloma' } } }` |
+##### defaultLocale?
+
+```ts
+defaultLocale?: string;
+```
+
+Default language.
+If not set, gets the system language and takes the locales object's first language as the fallback language.
+
+##### locales
+
+```ts
+locales: {
+[language: string]: {
+[namespace: string]: {
+[key: string]: string | object;
+};
+};
+};
+```
+
+Set your translations.
+
+###### Index Signature
+
+```ts
+[language: string]: {
+[namespace: string]: {
+[key: string]: string | object;
+};
+}
+```
+
+Specify the language code as the key and provide an object with namespace translations as the value.
+
+###### Example
+
+```ts
+const locales = {
+  en: { general: { greet: '🇬🇧 Hello pigeon' } },
+  es: { general: { greet: '🇪🇸 Hola paloma' } }
+}
+```

@@ -31,6 +31,7 @@
 		"url": "https://github.com/angelespejo"
 	},
 	"type": "module",
+	"sideEffects": false,
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -51,11 +52,12 @@
 		"build:lib": "unbuild",
 		"build:schema": "pnpx ts-json-schema-generator -p ./src/index.ts -t ConfigFileData --unstable -o ./dist/schema/config-file.json --tsconfig ./tsconfig.json --no-type-check",
 		"dev": "pnpx tsx examples/project/index.ts",
-		"dev:schema": "pnpm --dir examples/project schema"
+		"dev:schema": "pnpm --dir examples/project schema",
+		"test": "vitest run src --passWithNoTests"
 	},
 	"dependencies": {
-		"@structium/toml": "~0.0.5",
-		"@structium/yaml": "~0.0.5"
+		"@structium/toml": "~0.0.7",
+		"@structium/yaml": "~0.0.7"
 	},
 	"devDependencies": {
 		"@clippium/_config": "workspace:*",
@@ -69,5 +71,8 @@
 	"publishConfig": {
 		"access": "public",
 		"registry": "https://registry.npmjs.org/"
+	},
+	"engines": {
+		"node": ">=22.13.0"
 	}
 }

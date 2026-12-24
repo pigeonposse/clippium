@@ -2,7 +2,7 @@
 
 ## Classes
 
-### Clippium\<C\>
+### Clippium
 
 The main class.
 Used for create command line interfaces (CLIs).
@@ -21,14 +21,14 @@ await cli.run( process.argv.slice( 2 ) )
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `C` *extends* [`ClippiumData`](#clippiumdata) | Must extend from ClippiumData |
+| <a id="type-parameter-c"></a> `C` *extends* [`ClippiumData`](#clippiumdata) | Must extend from ClippiumData |
 
 #### Constructors
 
-##### new Clippium()
+##### Constructor
 
 ```ts
-new Clippium<C>(data: C, config?: ClippiumConfig): Clippium<C>
+new Clippium<C extends ClippiumData>(data: C, config?: ClippiumConfig): Clippium<C>;
 ```
 
 Construct a new Clippium instance.
@@ -38,18 +38,18 @@ Construct a new Clippium instance.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `data` | `C` | ClippiumData containing information about the commands and flags |
-| `config`? | [`ClippiumConfig`](#clippiumconfig) | Clippium configuration options |
+| `config?` | [`ClippiumConfig`](#clippiumconfig) | Clippium configuration options |
 
 ###### Returns
 
-[`Clippium`](#clippiumc)\<`C`\>
+[`Clippium`](#clippium)\<`C`\>
 
 #### Methods
 
 ##### getHelp()
 
 ```ts
-getHelp(argv: Argv): string
+getHelp(argv: Argv): string;
 ```
 
 Generate a help string based on the current Clippium data and provided arguments.
@@ -69,21 +69,21 @@ Generate a help string based on the current Clippium data and provided arguments
 ##### getVersion()
 
 ```ts
-getVersion(): undefined | string
+getVersion(): string | undefined;
 ```
 
 Retrieve the version information from the Clippium data.
 
 ###### Returns
 
-`undefined` \| `string`
+`string` \| `undefined`
 
 - The version string, or undefined if not set.
 
 ##### parse()
 
 ```ts
-parse(argv: Argv): Parsed<C>
+parse(argv: Argv): Parsed<C>;
 ```
 
 Parse the given Argv and return the parsed data.
@@ -96,14 +96,14 @@ Parse the given Argv and return the parsed data.
 
 ###### Returns
 
-[`Parsed`](#parsedd)\<`C`\>
+[`Parsed`](#parsed)\<`C`\>
 
 - Parsed data
 
 ##### run()
 
 ```ts
-run(argv: Argv): Promise<void>
+run(argv: Argv): Promise<void>;
 ```
 
 Parse the given Argv and run the function with the parsed data.
@@ -123,7 +123,7 @@ Parse the given Argv and run the function with the parsed data.
 ##### validate()
 
 ```ts
-validate(data: FnData<C>): ParsedWithValidation<C>
+validate(data: FnData<C>): ParsedWithValidation<C>;
 ```
 
 ###### Parameters
@@ -140,16 +140,282 @@ validate(data: FnData<C>): ParsedWithValidation<C>
 
 | Property | Type | Description |
 | ------ | ------ | ------ |
-| `config` | [`ClippiumConfig`](#clippiumconfig) | Clippium configuration options |
-| `data` | `C` | ClippiumData containing information about the commands and flags |
-| `fn` | (`data`: `FnData`\<`C`\>) => `void` \| `Promise`\<`void`\> | - |
+| <a id="property-config"></a> `config` | [`ClippiumConfig`](#clippiumconfig) | Clippium configuration options |
+| <a id="property-data"></a> `data` | `C` | ClippiumData containing information about the commands and flags |
+| <a id="property-fn"></a> `fn` | (`data`: `FnData`\<`C`\>) => `void` \| `Promise`\<`void`\> | - |
+
+***
+
+### HelpFormatter
+
+#### Constructors
+
+##### Constructor
+
+```ts
+new HelpFormatter(settings?: HelpFormatterConfig): HelpFormatter;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `settings?` | [`HelpFormatterConfig`](#helpformatterconfig) |
+
+###### Returns
+
+[`HelpFormatter`](#helpformatter)
+
+#### Methods
+
+##### setAll()
+
+```ts
+setAll(data: ClippiumData): string;
+```
+
+Return a string with the formatted help message.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `data` | [`ClippiumData`](#clippiumdata) | \{ClippiumData\} The data to format. |
+
+###### Returns
+
+`string`
+
+The formatted help message.
+
+##### setChoicesBadge()
+
+```ts
+setChoicesBadge(value: (string | number)[]): string | undefined;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | (`string` \| `number`)[] |
+
+###### Returns
+
+`string` \| `undefined`
+
+##### setCommands()
+
+```ts
+setCommands(__namedParameters: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+##### setDefaultBadge()
+
+```ts
+setDefaultBadge(value: 
+  | string
+  | number
+  | boolean
+  | StringType
+  | (string | number)[]
+  | Record<string, unknown>
+  | undefined): string | undefined;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | \| `string` \| `number` \| `boolean` \| `StringType` \| (`string` \| `number`)[] \| `Record`\<`string`, `unknown`\> \| `undefined` |
+
+###### Returns
+
+`string` \| `undefined`
+
+##### setDeprecatedBadge()
+
+```ts
+setDeprecatedBadge(value: string | boolean | undefined): string | undefined;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` \| `boolean` \| `undefined` |
+
+###### Returns
+
+`string` \| `undefined`
+
+##### setExamples()
+
+```ts
+setExamples(__namedParameters: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+##### setFlags()
+
+```ts
+setFlags(__namedParameters: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+##### setInfo()
+
+```ts
+setInfo(__namedParameters: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+##### setMore()
+
+```ts
+setMore(data: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+##### setOptionValue()
+
+```ts
+setOptionValue(key: string, alias?: string[]): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `alias?` | `string`[] |
+
+###### Returns
+
+`string`
+
+##### setPositionals()
+
+```ts
+setPositionals(__namedParameters: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+##### setRequiredBadge()
+
+```ts
+setRequiredBadge(value: boolean | undefined): string | undefined;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `boolean` \| `undefined` |
+
+###### Returns
+
+`string` \| `undefined`
+
+##### setTitle()
+
+```ts
+setTitle(title: string): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `title` | `string` |
+
+###### Returns
+
+`string`
+
+##### setUsage()
+
+```ts
+setUsage(data: ClippiumData): string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | [`ClippiumData`](#clippiumdata) |
+
+###### Returns
+
+`string`
+
+#### Properties
+
+| Property | Type |
+| ------ | ------ |
+| <a id="property-settings"></a> `settings` | `Required`\<`Omit`\<[`HelpFormatterConfig`](#helpformatterconfig), `"strings"` \| `"theme"`\>\> & \{ `strings`: \{ `choices`: `string`; `command`: `string`; `commandsTitle`: `string`; `default`: `string`; `deprecated`: `string`; `deprecatedReason`: `string`; `examplesTitle`: `string`; `flags`: `string`; `flagsTitle`: `string`; `group`: `string`; `more`: `string`; `positionalsTitle`: `string`; `required`: `string`; `usage`: `string`; \}; `theme?`: [`HelpFormatterTheme`](#helpformattertheme); \} |
 
 ## Functions
 
 ### defineData()
 
 ```ts
-function defineData<C>(data: C): C
+function defineData<C extends ClippiumData>(data: C): C;
 ```
 
 A type assertion function that allows you to define a ClippiumData object
@@ -159,7 +425,7 @@ with the correct type parameters.
 
 | Type Parameter |
 | ------ |
-| `C` *extends* [`ClippiumData`](#clippiumdata) |
+| <a id="type-parameter-c-1"></a> `C` *extends* [`ClippiumData`](#clippiumdata) |
 
 #### Parameters
 
@@ -197,7 +463,7 @@ const data = defineData({
 ### getHelp()
 
 ```ts
-function getHelp<D>(opts: HelpOptions<D>): string
+function getHelp<D extends ClippiumData>(opts: HelpOptions<D>): string;
 ```
 
 Generate help string based on the given ClippiumData and Argv.
@@ -206,7 +472,7 @@ Generate help string based on the given ClippiumData and Argv.
 
 | Type Parameter |
 | ------ |
-| `D` *extends* [`ClippiumData`](#clippiumdata) |
+| <a id="type-parameter-d-1"></a> `D` *extends* [`ClippiumData`](#clippiumdata) |
 
 #### Parameters
 
@@ -225,7 +491,7 @@ Generate help string based on the given ClippiumData and Argv.
 ### hideBin()
 
 ```ts
-function hideBin(args: Argv): string[]
+function hideBin(args: Argv): string[];
 ```
 
 Return the given Argv array, but without the first two elements which are generally
@@ -255,7 +521,7 @@ const args = hideBin( process.argv )
 ### parse()
 
 ```ts
-function parse<D>(opts: ParseOptions<D>): Parsed<D>
+function parse<D extends ClippiumData>(opts: ParseOptions<D>): Parsed<D>;
 ```
 
 Parse the given Argv and return the parsed data.
@@ -264,7 +530,7 @@ Parse the given Argv and return the parsed data.
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `D` *extends* [`ClippiumData`](#clippiumdata) | extends ClippiumData |
+| <a id="type-parameter-d-2"></a> `D` *extends* [`ClippiumData`](#clippiumdata) | extends ClippiumData |
 
 #### Parameters
 
@@ -274,7 +540,7 @@ Parse the given Argv and return the parsed data.
 
 #### Returns
 
-[`Parsed`](#parsedd)\<`D`\>
+[`Parsed`](#parsed)\<`D`\>
 
 - Parsed data
 
@@ -283,7 +549,7 @@ Parse the given Argv and return the parsed data.
 ### parseAndValidate()
 
 ```ts
-function parseAndValidate<D>(opts: ParseAndValidate<D>): ParsedWithValidation<D>
+function parseAndValidate<D extends ClippiumData>(opts: ParseAndValidate<D>): ParsedWithValidation<D>;
 ```
 
 Parse the given Argv and validate the parsed data against the given ClippiumData.
@@ -292,7 +558,7 @@ Parse the given Argv and validate the parsed data against the given ClippiumData
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `D` *extends* [`ClippiumData`](#clippiumdata) | extends ClippiumData |
+| <a id="type-parameter-d-3"></a> `D` *extends* [`ClippiumData`](#clippiumdata) | extends ClippiumData |
 
 #### Parameters
 
@@ -323,7 +589,7 @@ const validated = parseAndValidate( { data, argv } )
 ### validate()
 
 ```ts
-function validate<D>(opts: ValidateOptions<D>): ParsedWithValidation<D>
+function validate<D extends ClippiumData>(opts: ValidateOptions<D>): ParsedWithValidation<D>;
 ```
 
 Validate the parsed data against the given ClippiumData.
@@ -332,7 +598,7 @@ Validate the parsed data against the given ClippiumData.
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `D` *extends* [`ClippiumData`](#clippiumdata) | extends ClippiumData |
+| <a id="type-parameter-d-4"></a> `D` *extends* [`ClippiumData`](#clippiumdata) | extends ClippiumData |
 
 #### Parameters
 
@@ -363,7 +629,9 @@ const validated = validate( { data, parsed } )
 ### withValidation()
 
 ```ts
-function withValidation<C>(data: C): C
+function withValidation<C extends 
+  | ClippiumData
+  | WithValidation<ClippiumData>>(data: C): C;
 ```
 
 Return the same data, but with validation enabled.
@@ -372,7 +640,7 @@ Return the same data, but with validation enabled.
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `C` *extends* [`ClippiumData`](#clippiumdata) \| `WithValidation`\<[`ClippiumData`](#clippiumdata)\> | Must extend from ClippiumData |
+| <a id="type-parameter-c-2"></a> `C` *extends* \| [`ClippiumData`](#clippiumdata) \| `WithValidation`\<[`ClippiumData`](#clippiumdata)\> | Must extend from ClippiumData |
 
 #### Parameters
 
@@ -405,120 +673,429 @@ export default cli
 ### ClippiumConfig
 
 ```ts
-type ClippiumConfig: {
-  error: {
-     on: (data: {
+type ClippiumConfig = {
+  error?: {
+     on?: (data: {
         error: Error;
-       }) => void;
-    };
-  help: PartialDeep<HelpConfig>;
-  validate: ValidateSettings;
+     }) => void;
+  };
+  help?: PartialDeep<HelpConfig>;
+  validate?: ValidateSettings;
 };
 ```
 
-#### Type declaration
+#### Properties
 
-| Name | Type | Description |
-| ------ | ------ | ------ |
-| `error`? | \{ `on`: (`data`: \{ `error`: `Error`; \}) => `void`; \} | Configuration for the error output |
-| `error.on`? | (`data`: \{ `error`: `Error`; \}) => `void` | - |
-| `help`? | `PartialDeep`\<`HelpConfig`\> | Configuration for the help output |
-| `validate`? | `ValidateSettings` | Configuration for the validation process |
+##### error?
+
+```ts
+error?: {
+  on?: (data: {
+     error: Error;
+  }) => void;
+};
+```
+
+Configuration for the error output
+
+###### on?
+
+```ts
+on?: (data: {
+  error: Error;
+}) => void;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | \{ `error`: `Error`; \} |
+| `data.error` | `Error` |
+
+###### Returns
+
+`void`
+
+##### help?
+
+```ts
+help?: PartialDeep<HelpConfig>;
+```
+
+Configuration for the help output
+
+##### validate?
+
+```ts
+validate?: ValidateSettings;
+```
+
+Configuration for the validation process
 
 ***
 
 ### ClippiumData
 
 ```ts
-type ClippiumData: {
-  desc: string;
-  name: string;
-  version: string;
- } & CommandOptions;
+type ClippiumData = {
+  desc?: string;
+  name?: string;
+  version?: string;
+} & CommandOptions;
 ```
 
-#### Type declaration
+#### Type Declaration
 
 | Name | Type | Description |
 | ------ | ------ | ------ |
-| `desc`? | `string` | Description of the CLI |
-| `name`? | `string` | Name of the CLI |
-| `version`? | `string` | Version of the CLI |
+| `desc?` | `string` | Description of the CLI |
+| `name?` | `string` | Name of the CLI |
+| `version?` | `string` | Version of the CLI |
 
 ***
 
-### InferFlag\<T\>
+### HelpFormatterConfig
 
 ```ts
-type InferFlag<T>: InferOption<T>;
+type HelpFormatterConfig = {
+  indent?: string;
+  separator?: string;
+  strings?: Partial<HelpFormatterStrings>;
+  theme?: HelpFormatterTheme;
+};
+```
+
+#### Properties
+
+##### indent?
+
+```ts
+indent?: string;
+```
+
+Indent for sections
+
+##### separator?
+
+```ts
+separator?: string;
+```
+
+##### strings?
+
+```ts
+strings?: Partial<HelpFormatterStrings>;
+```
+
+Strings to use
+
+###### Example
+
+```ts
+{
+	 *   flagsTitle       : 'Flags:',
+	 *   commandsTitle    : 'Commands:',
+	 * }
+```
+
+##### theme?
+
+```ts
+theme?: HelpFormatterTheme;
+```
+
+Optional color/styling functions applied to help output
+
+***
+
+### HelpFormatterTheme
+
+```ts
+type HelpFormatterTheme = {
+  bin?: (value: string) => string;
+  commands?: (value: string) => string;
+  desc?: (value: string) => string;
+  examples?: (value: string) => string;
+  flags?: (value: string) => string;
+  name?: (value: string) => string;
+  positionals?: (value: string) => string;
+  sectionDesc?: (value: string) => string;
+  sectionsProps?: (value: string) => string;
+  sectionTitle?: (value: string) => string;
+  title?: (value: string) => string;
+  version?: (value: string) => string;
+};
+```
+
+#### Properties
+
+##### bin?
+
+```ts
+bin?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### commands?
+
+```ts
+commands?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### desc?
+
+```ts
+desc?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### examples?
+
+```ts
+examples?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### flags?
+
+```ts
+flags?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### name?
+
+```ts
+name?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### positionals?
+
+```ts
+positionals?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### sectionDesc?
+
+```ts
+sectionDesc?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### sectionsProps?
+
+```ts
+sectionsProps?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### sectionTitle?
+
+```ts
+sectionTitle?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### title?
+
+```ts
+title?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+##### version?
+
+```ts
+version?: (value: string) => string;
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `value` | `string` |
+
+###### Returns
+
+`string`
+
+***
+
+### InferFlag
+
+```ts
+type InferFlag<T extends Flag> = InferOption<T>;
 ```
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Flag` |
+| <a id="type-parameter-t"></a> `T` *extends* `Flag` |
 
 ***
 
-### InferPositional\<T\>
+### InferPositional
 
 ```ts
-type InferPositional<T>: InferOption<T>;
+type InferPositional<T extends Positional> = InferOption<T>;
 ```
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Positional` |
+| <a id="type-parameter-t-1"></a> `T` *extends* `Positional` |
 
 ***
 
-### InferPositionals\<T\>
+### InferPositionals
 
 ```ts
-type InferPositionals<T>: T["commands"] extends Record<string, ClippiumData> ? MergeIntersectingProps<_InferedPositionals<T>, UnionToIntersection<{ [K in keyof T["commands"]]: _InferedPositionals<T["commands"][K]> }[keyof T["commands"]]>> : _InferedPositionals<T>;
+type InferPositionals<T extends ClippiumData> = T["commands"] extends Record<string, ClippiumData> ? MergeIntersectingProps<_InferedPositionals<T>, UnionToIntersection<{ [K in keyof T["commands"]]: _InferedPositionals<T["commands"][K]> }[keyof T["commands"]]>> : _InferedPositionals<T>;
 ```
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `T` *extends* [`ClippiumData`](#clippiumdata) |
+| <a id="type-parameter-t-2"></a> `T` *extends* [`ClippiumData`](#clippiumdata) |
 
 ***
 
-### Parsed\<D\>
+### Parsed
 
 ```ts
-type Parsed<D>: Prettify<ParsedData<D>> & {
+type Parsed<D extends ClippiumData> = Prettify<ParsedData<D>> & {
   raw: ParsedArgv;
 };
 ```
 
-#### Type declaration
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="type-parameter-d"></a> `D` *extends* [`ClippiumData`](#clippiumdata) |
+
+#### Type Declaration
 
 | Name | Type |
 | ------ | ------ |
 | `raw` | `ParsedArgv` |
 
-#### Type Parameters
-
-| Type Parameter |
-| ------ |
-| `D` *extends* [`ClippiumData`](#clippiumdata) |
-
 ***
 
-### ParsedStrict\<T\>
+### ParsedStrict
 
 ```ts
-type ParsedStrict<T>: StripIndexSignature<Parsed<T>>;
+type ParsedStrict<T extends ClippiumData> = StripIndexSignature<Parsed<T>>;
 ```
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `T` *extends* [`ClippiumData`](#clippiumdata) |
+| <a id="type-parameter-t-3"></a> `T` *extends* [`ClippiumData`](#clippiumdata) |
