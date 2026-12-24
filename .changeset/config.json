@@ -7,19 +7,7 @@
 		}
 	],
 	"commit": false,
-	"fixed": [
-		[
-			"clippium",
-			"clippium-toolkit",
-			"@clippium/schema",
-			"@clippium/preset-colored",
-			"@clippium/preset-config",
-			"@clippium/preset-default",
-			"@clippium/color",
-			"@clippium/i18n",
-			"@clippium/updater"
-		]
-	],
+	"fixed": [["@clippium/*", "clippium", "clippium-toolkit"]],
 	"linked": [],
 	"access": "restricted",
 	"baseBranch": "main",
@@ -28,5 +16,8 @@
 		"version": true,
 		"tag": true
 	},
-	"ignore": []
+	"ignore": [],
+	"___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {
+		"onlyUpdatePeerDependentsWhenOutOfRange": true
+	}
 }
