@@ -7,7 +7,19 @@
 		}
 	],
 	"commit": false,
-	"fixed": [["*clippium*"]],
+	"fixed": [
+		[
+			"clippium",
+			"clippium-toolkit",
+			"@clippium/schema",
+			"@clippium/preset-colored",
+			"@clippium/preset-config",
+			"@clippium/preset-default",
+			"@clippium/color",
+			"@clippium/i18n",
+			"@clippium/updater"
+		]
+	],
 	"linked": [],
 	"access": "restricted",
 	"baseBranch": "main",

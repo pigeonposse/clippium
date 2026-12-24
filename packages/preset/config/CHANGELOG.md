@@ -1,4 +1,4 @@
-# @clippium/preset-colored
+# @clippium/preset-config
 
 ## 1.0.5
 

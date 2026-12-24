@@ -1,4 +1,4 @@
-# @clippium/updater
+# clippium-toolkit
 
 ## 1.0.5
 
