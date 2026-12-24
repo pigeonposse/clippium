@@ -1,6 +1,6 @@
 {
 	"name": "@clippium/color",
-	"version": "1.0.5",
+	"version": "1.1.0",
 	"description": "Color support for cli utilities",
 	"keywords": [
 		"cli",

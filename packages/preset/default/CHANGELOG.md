@@ -1,5 +1,13 @@
 # @clippium/preset-default
 
+## 1.1.0
+
+### Patch Changes
+
+- Fix `getData` default flags in `@clippium/preset-default` and avoid throwing when `getTypeFromExtension` receives an unknown extension.
+
+- Replace ESLint with oxlint + Prettier, update dependencies and harden parser, validation, config loading, generated templates, i18n instances, updater cache/semver handling and documentation tooling.
+
 ## 1.0.5
 
 ### Patch Changes
@@ -7,7 +15,7 @@
 - Fix updater plugin
 
 - Updated dependencies []:
-  - clippium@1.0.5
+    - clippium@1.0.5
 
 ## 1.0.4
 
@@ -16,7 +24,7 @@
 - up dev deps
 
 - Updated dependencies []:
-  - clippium@1.0.4
+    - clippium@1.0.4
 
 ## 1.0.3
 
@@ -25,7 +33,7 @@
 - up deps
 
 - Updated dependencies []:
-  - clippium@1.0.3
+    - clippium@1.0.3
 
 ## 1.0.2
 
@@ -34,7 +42,7 @@
 - up "update" pkg
 
 - Updated dependencies []:
-  - clippium@1.0.2
+    - clippium@1.0.2
 
 ## 1.0.1
 
@@ -43,7 +51,7 @@
 - add validation, fix issues
 
 - Updated dependencies []:
-  - clippium@1.0.1
+    - clippium@1.0.1
 
 ## 1.0.0
 
@@ -54,7 +62,7 @@
 ### Patch Changes
 
 - Updated dependencies []:
-  - clippium@0.1.0
+    - clippium@0.1.0
 
 ## 0.0.4
 
@@ -63,7 +71,7 @@
 - add new feats,
 
 - Updated dependencies []:
-  - clippium@0.0.4
+    - clippium@0.0.4
 
 ## 0.0.3
 
@@ -72,7 +80,7 @@
 - change license to MIT, add docs
 
 - Updated dependencies []:
-  - clippium@0.0.3
+    - clippium@0.0.3
 
 ## 0.0.2
 
@@ -81,7 +89,7 @@
 - Add new presets, add toolkit pkg, fix issues
 
 - Updated dependencies []:
-  - clippium@0.0.2
+    - clippium@0.0.2
 
 ## 0.0.1
 
@@ -90,5 +98,5 @@
 - alpha version added
 
 - Updated dependencies []:
-  - @clippium/color@0.0.1
-  - clippium@0.0.1
+    - @clippium/color@0.0.1
+    - clippium@0.0.1

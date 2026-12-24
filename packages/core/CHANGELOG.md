@@ -1,5 +1,13 @@
 # clippium
 
+## 1.1.0
+
+### Patch Changes
+
+- Optimize argument parsing and lazy option lookup for nested command trees, add bundle size budgets and benchmark documentation for performance, size and speed.
+
+- Replace ESLint with oxlint + Prettier, update dependencies and harden parser, validation, config loading, generated templates, i18n instances, updater cache/semver handling and documentation tooling.
+
 ## 1.0.5
 
 ### Patch Changes

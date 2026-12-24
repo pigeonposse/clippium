@@ -1,5 +1,13 @@
 # @clippium/updater
 
+## 1.1.0
+
+### Patch Changes
+
+- Fix the cache file path on Linux when `XDG_CACHE_HOME` is defined or the default `~/.cache` directory is used.
+
+- Replace ESLint with oxlint + Prettier, update dependencies and harden parser, validation, config loading, generated templates, i18n instances, updater cache/semver handling and documentation tooling.
+
 ## 1.0.5
 
 ### Patch Changes

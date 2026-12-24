@@ -1,5 +1,11 @@
 # @clippium/i18n
 
+## 1.1.0
+
+### Patch Changes
+
+- Replace ESLint with oxlint + Prettier, update dependencies and harden parser, validation, config loading, generated templates, i18n instances, updater cache/semver handling and documentation tooling.
+
 ## 1.0.5
 
 ### Patch Changes

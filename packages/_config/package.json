@@ -1,7 +1,7 @@
 {
 	"name": "@clippium/_config",
 	"type": "module",
-	"version": "1.0.5",
+	"version": "1.1.0",
 	"private": true,
 	"description": "Add your description here",
 	"keywords": [

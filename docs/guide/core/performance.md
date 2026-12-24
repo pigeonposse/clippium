@@ -54,7 +54,7 @@ The core size is checked in CI with `pnpm test:size` (raw/gzip/brotli budgets an
 
 | Name | Version |
 |--------|---------|
-| clippium | 1.0.5 |
+| clippium | 1.1.0 |
 | arg | ~5.0.2 |
 | cac | ~7.1.1 |
 | citty | ~0.2.2 |
@@ -81,9 +81,9 @@ These benchmarks cover `parse`, `parseAndValidate` and `getHelp` with a medium-s
 
 | Name | Mean (ms) | Ops/sec |
 |------|-----------|---------|
-| parse | 0.001336 | 748.45 |
-| help | 0.005218 | 191.64 |
-| parse+validate | 0.012299 | 81.31 |
+| parse | 0.001366 | 731.86 |
+| help | 0.005159 | 193.85 |
+| parse+validate | 0.012294 | 81.34 |
 
 ## Parser bench
 
@@ -91,13 +91,13 @@ These benchmarks are for the **parse** function of clippium.
 
 | Name | Mean (ms) | Ops/sec |
 |------|-----------|---------|
-| clippium-parser | 0.000348 | 2869.96 |
-| mri | 0.000637 | 1570.64 |
-| arg | 0.000737 | 1357.58 |
-| minimist | 0.001485 | 673.22 |
-| nopt | 0.002005 | 498.64 |
-| node:util parseArgs | 0.003054 | 327.39 |
-| yargs-parser | 0.015199 | 65.79 |
+| clippium-parser | 0.000327 | 3054.77 |
+| mri | 0.000543 | 1842.19 |
+| arg | 0.000635 | 1573.82 |
+| node:util parseArgs | 0.001366 | 732.20 |
+| minimist | 0.001386 | 721.46 |
+| nopt | 0.001938 | 515.95 |
+| yargs-parser | 0.014445 | 69.23 |
 
 ## CLI versions bench
 
@@ -105,26 +105,26 @@ These benchmarks compare the current workspace version of `clippium` with previo
 
 | Name | Mean (ms) | Ops/sec |
 |------|-----------|---------|
-| clippium@1.0.2 | 0.000747 | 1339.49 |
-| clippium@1.0.3 | 0.000762 | 1312.59 |
-| clippium@1.0.1 | 0.000772 | 1294.87 |
-| clippium@1.0.4 | 0.000782 | 1279.01 |
-| clippium@0.1.0 | 0.000787 | 1270.39 |
-| clippium@1.0.5 (current) | 0.001008 | 992.36 |
+| clippium@1.0.5 (current) | 0.000689 | 1452.01 |
+| clippium@1.0.1 | 0.000732 | 1365.67 |
+| clippium@0.1.0 | 0.000734 | 1363.31 |
+| clippium@1.0.2 | 0.000735 | 1360.68 |
+| clippium@1.0.3 | 0.000739 | 1354.06 |
+| clippium@1.0.4 | 0.000739 | 1352.32 |
 
 ## CLI bench
 
 | Name | Mean (ms) | Ops/sec |
 |------|-----------|---------|
-| clippium | 0.000719 | 1390.79 |
-| citty | 0.000956 | 1045.82 |
-| clippium-with-validation | 0.004936 | 202.59 |
-| commander | 0.004995 | 200.19 |
-| sade | 0.007767 | 128.76 |
-| cac | 0.007801 | 128.19 |
-| clipanion | 0.027481 | 36.39 |
-| yargs | 1.501217 | 0.67 |
-| meow | 5.039999 | 0.20 |
+| clippium | 0.000721 | 1387.74 |
+| citty | 0.000964 | 1037.14 |
+| commander | 0.005200 | 192.32 |
+| sade | 0.007553 | 132.39 |
+| clippium-with-validation | 0.007745 | 129.12 |
+| cac | 0.007845 | 127.47 |
+| clipanion | 0.028448 | 35.15 |
+| yargs | 1.543715 | 0.65 |
+| meow | 4.904150 | 0.20 |
 
 ## Execute
 

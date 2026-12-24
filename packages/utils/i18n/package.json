@@ -1,6 +1,6 @@
 {
 	"name": "@clippium/i18n",
-	"version": "1.0.5",
+	"version": "1.1.0",
 	"description": "Internationalization with zero configuration. Created for clippium and designed for CLI and backend tools",
 	"keywords": [
 		"cli",
