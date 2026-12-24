@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import process from 'node:process'
 
 const ROOT = resolve(import.meta.dirname, '../..')
+const NPM_CWD = tmpdir()
 const PACKAGE_DIRS = [
 	'packages/core',
 	'packages/schema',
@@ -25,7 +26,7 @@ const run = (command, args, opts = {}) => {
 
 const isPublished = (name, version) => {
 	const result = spawnSync('npm', ['view', `${name}@${version}`, 'version'], {
-		cwd: ROOT,
+		cwd: NPM_CWD,
 		encoding: 'utf8',
 		stdio: ['ignore', 'pipe', 'pipe'],
 	})
@@ -59,6 +60,7 @@ try {
 		if (!match) throw new Error(`Tarball not found for ${pkg.name}@${pkg.version}`)
 		console.log(`Publishing ${pkg.name}@${pkg.version}`)
 		run('npm', ['publish', join(packsDir, match), '--access', 'public', '--tag', 'latest'], {
+			cwd: NPM_CWD,
 			env: { ...process.env },
 		})
 	}
