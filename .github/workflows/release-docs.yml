@@ -11,7 +11,7 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 env:
     DOCS_ID: 'clippium'
     DOCS_DIR: 'build/docs'
-    BUILD_CMD: 'pnpm build && pnpm build-doc'
+    BUILD_CMD: 'pnpm build && pnpm exec dovenv docs build'
 
 ###############################################################################
 # JOBS
