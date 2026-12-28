@@ -392,8 +392,8 @@ importers:
   packages/schema:
     devDependencies:
       '@cfworker/json-schema':
-        specifier: ~4.1.9
-        version: 4.1.9
+        specifier: ~4.2.0
+        version: 4.2.0
       '@clippium/_config':
         specifier: workspace:*
         version: link:../_config
@@ -410,8 +410,8 @@ importers:
         specifier: ~16.1.8
         version: 16.1.8(@types/json-schema@7.0.15)
       '@cfworker/json-schema':
-        specifier: ~4.1.9
-        version: 4.1.9
+        specifier: ~4.2.0
+        version: 4.2.0
       '@clippium/color':
         specifier: workspace:*
         version: link:../utils/color
@@ -1066,8 +1066,8 @@ packages:
   '@cfworker/json-schema@4.1.1':
     resolution: {integrity: sha512-gAmrUZSGtKc3AiBL71iNWxDsyUC5uMaKKGdvzYsBoTW/xi42JQHl7eKV2OYzCUqvc+D2RCcf7EXY2iCyFIk6og==}
 
-  '@cfworker/json-schema@4.1.9':
-    resolution: {integrity: sha512-H7IlKgkw7PsiKYpvVEPPZgQAv7kEKuobC4LWVdOW3REgcedGVx214jIwIOWlLSIrKl7497rUlr8upIZG5YqPRQ==}
+  '@cfworker/json-schema@4.2.0':
+    resolution: {integrity: sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw==}
 
   '@changesets/apply-release-plan@7.1.1':
     resolution: {integrity: sha512-9qPCm/rLx/xoOFXIHGB229+4GOL76S4MC+7tyOuTsR6+1jYlfFDQORdvwR5hDA6y4FL2BPt3qpbcQIS+dW85LA==}
@@ -7511,7 +7511,7 @@ snapshots:
 
   '@cfworker/json-schema@4.1.1': {}
 
-  '@cfworker/json-schema@4.1.9': {}
+  '@cfworker/json-schema@4.2.0': {}
 
   '@changesets/apply-release-plan@7.1.1':
     dependencies:

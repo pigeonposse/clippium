@@ -45,7 +45,7 @@
 	},
 	"devDependencies": {
 		"@clippium/_config": "workspace:*",
-		"@cfworker/json-schema": "~4.1.9",
+		"@cfworker/json-schema": "~4.2.0",
 		"@types/node": "~26.6.12",
 		"clippium": "workspace:*"
 	},

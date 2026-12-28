@@ -51,7 +51,7 @@
 	},
 	"dependencies": {
 		"@apidevtools/json-schema-ref-parser": "~16.1.8",
-		"@cfworker/json-schema": "~4.1.9",
+		"@cfworker/json-schema": "~4.2.0",
 		"@clippium/color": "workspace:*",
 		"@clippium/preset-colored": "workspace:*",
 		"@clippium/preset-default": "workspace:*",
